@@ -20,6 +20,8 @@ class GalleryScene extends Phaser.Scene {
         let gallery = this;
         //console.log('Gallery trash images:', gallery.keys);
 
+        gallery.itemImages = gallery.add.group();
+
 
         // Outline that moves to the selected item.
         gallery.selectionOutline = gallery.add.rectangle(
@@ -112,12 +114,8 @@ class GalleryScene extends Phaser.Scene {
             'Click an item to learn how to sort it.'
         );
 
-        // Destroy the images from the previous category.
-        if (gallery.itemImages) {
-            gallery.itemImages.clear(true, true);
-        }
-
-        gallery.itemImages = gallery.add.group();
+        // Remove and destroy the images from the previous category.
+        gallery.itemImages.clear(true, true);
 
         // Find the image keys belonging to this category.
         let items = gallery.keys.filter(function (key) {
