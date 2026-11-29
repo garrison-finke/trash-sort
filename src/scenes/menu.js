@@ -27,13 +27,12 @@ class MenuScene extends Phaser.Scene {
         const logoscale = Math.min(600 / logo.width, 220 / logo.height);
         logo.setScale(logoscale);
 
-        let startButton = new Button(menu, 450, 450, 'START');
-        startButton.on('pointerdown',
-            function (pointer) {
-                menu.scene.start('game');
-            }
-        );
-        menu.add.existing(startButton);
+
+        let howToPlayButton = new Button(menu, 450, 450, 'HOW TO PLAY');
+        howToPlayButton.on('pointerdown', function() {
+            menu.scene.start('how_to_play');
+        });
+        menu.add.existing(howToPlayButton);
 
         let levelSelectButton = new Button(menu, 450, 550, 'LEVEL SELECT');
         levelSelectButton.on('pointerdown',
