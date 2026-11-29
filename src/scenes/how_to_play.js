@@ -14,7 +14,8 @@ class HowToPlayScene extends Phaser.Scene {
       .setOrigin(0.5);
 
     let instructions = [
-      "Drag each falling item into the correct bin.",
+      "You can drag each item into the correct bin with your mouse.",
+      "You can also hold A to move left, hold D to move right, and tap Space to drop fast.",
       "Each correct sort earns 100 points.",
       "You start with 3 lives. You lose one if you use the wrong bin or let an item fall off the screen.",
     ].join("\n\n");
