@@ -13,7 +13,7 @@ class LevelSelectScene extends Phaser.Scene {
     create() {
         let levelSelect = this;
 
-        levelSelect.add.text(450, 150, 'Level Select', {
+        levelSelect.add.text(450, 150, 'Location Select', {
                 fontFamily: 'avenir_regular',
                 fontSize: '48px',
                 color: Phaser.Display.Color.IntegerToColor(colors.black).rgba

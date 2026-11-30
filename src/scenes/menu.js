@@ -37,7 +37,7 @@ class MenuScene extends Phaser.Scene {
         });
         menu.add.existing(howToPlayButton);
 
-        let levelSelectButton = new Button(menu, 450, 550, 'LEVEL SELECT');
+        let levelSelectButton = new Button(menu, 450, 550, 'LOCATION SELECT');
         levelSelectButton.on('pointerdown',
             function (pointer) {
                 menu.sound.play(menu.click);
