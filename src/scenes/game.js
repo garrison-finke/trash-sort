@@ -31,6 +31,7 @@ class GameScene extends Phaser.Scene {
         } else {
             this.selectedLevel = 'regular';
         }
+        
 
         // Store choice so Play Again can reuse it.
         this.registry.set('selectedLevel', this.selectedLevel);
@@ -42,20 +43,31 @@ class GameScene extends Phaser.Scene {
         if (details.image) {
             const imageUrl = import.meta.env.BASE_URL + details.image;
             document.body.style.backgroundImage = 'url("' + imageUrl + '")';
-    } else {
-        document.body.style.backgroundImage = 'none';
+        } else {
+            document.body.style.backgroundImage = 'none';
     }
 }
 
     preload() {
         this.keys = preloadTrash(this);
         preloadBins(this);
+
+        // this looks so bad rn :sob: but keeping it for later. 
+        //this.load.image('paper-background', import.meta.env.BASE_URL + 'backgrounds/paper.jpg');
+
         this.soundKeys = preloadSound(this);
     }
 
     create() {
         let game = this;
 
+        /*
+        const paperBackground = game.add.image(0, 0, 'paper-background')
+        paperBackground.setOrigin(0, 0);
+        paperBackground.setDisplaySize(game.scale.width, game.scale.height);
+        paperBackground.setDepth(-100);
+        */
+       
         const configuredItems = levelItems[game.selectedLevel];
 
         game.availableKeys = game.keys.filter(function (key) {
@@ -85,13 +97,19 @@ class GameScene extends Phaser.Scene {
         this.add.existing(specialtyBin);
         this.add.existing(trashBin);
 
+        this.bins = [
+            { image: recyclingBin, category: 'r' },
+            { image: organicsBin, category: 'o' },
+            { image: specialtyBin, category: 's' },
+            { image: trashBin, category: 't' }
+        ];
+
         this.scoreText = this.add.text(100, 100, 'Score: ' + this.score, {
             fontFamily: 'avenir_regular',
             fontSize: '24px',
             color: Phaser.Display.Color.IntegerToColor(colors.black).rgba,   
         }).setOrigin(0.5);
         this.add.existing(this.scoreText);
-
         this.livesText = this.add.text(100, 200, 'Lives: ' + this.lives, {
             fontFamily: 'avenir_regular',
             fontSize: '24px',
@@ -101,28 +119,81 @@ class GameScene extends Phaser.Scene {
 
         this.trash = new Trash(this);
         this.trash.spawn(this.keys, 450, 10); 
-        this.trash.on('dragend', 
-            function (pointer) {
-                game.trash.body.setAllowGravity(true);
-                let trashRect = game.trash.getBounds();
-                if (Phaser.Geom.Intersects.RectangleToRectangle(trashRect, recyclingBin.getBounds())) {
-                    game.correctCheck(game.trash, 'r');
-                } else if (Phaser.Geom.Intersects.RectangleToRectangle(trashRect, organicsBin.getBounds())) {
-                    game.correctCheck(game.trash, 'o');
-                } else if (Phaser.Geom.Intersects.RectangleToRectangle(trashRect, specialtyBin.getBounds())) {
-                    game.correctCheck(game.trash, 's');
-                } else if (Phaser.Geom.Intersects.RectangleToRectangle(trashRect, trashBin.getBounds())) {
-                    game.correctCheck(game.trash, 't');
-                }
-            }
-        );
+
+        this.moveLeftKey = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.A);
+        this.moveRightKey = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.D);
+        this.fastDropKey = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.SPACE);
+
+        // Keep the side walls solid and leave the top and bottom open.
+        this.physics.world.setBoundsCollision(true, true, false, false);
+        this.trash.body.setCollideWorldBounds(true);
+
+        this.trash.on('dragend', function () {
+            game.trash.isDragging = false;
+            game.trash.setCrinkled(false);
+            game.trash.body.setAllowGravity(true);
+
+            game.trySortTrash();
+        });
     }
 
     update() {
-        if (this.trash != null && this.trash.y > 900) {
-            this.updateLives();
-            this.trash.spawn(this.keys, 450, 10);
+        const fastDropPressed = Phaser.Input.Keyboard.JustDown(this.fastDropKey)
+        if (this.roundEnded || !this.trash || this.trash.isDragging) {
+            return;
         }
+
+        // A falling item can land in a bin without a mouse drop.
+        if (this.trySortTrash()) {
+            return;
+        }
+
+        if (this.trash.y > this.scale.height) {
+            this.updateLives();
+
+            if (!this.roundEnded) {
+                this.trash.spawn(this.keys, 450, 10);
+            }
+            return;
+        }
+        const moveSpeed = 300;
+        const fastDropSpeed = 1000;
+        let direction = 0;
+
+        if (this.moveLeftKey.isDown) {
+            direction -= 1;
+        }
+
+        if (this.moveRightKey.isDown) {
+            direction += 1;
+        }
+
+        this.trash.body.setVelocityX(direction * moveSpeed);
+
+        if (fastDropPressed) {
+            this.trash.body.setVelocityY(fastDropSpeed);
+        }        
+    }
+
+    trySortTrash() {
+        const trashBounds = this.trash.getBounds();
+
+        for (const bin of this.bins) {
+            if (Phaser.Geom.Intersects.RectangleToRectangle(
+                trashBounds,
+                bin.image.getBounds()
+            )) {
+                this.correctCheck(this.trash, bin.category);
+
+                if (!this.roundEnded) {
+                    this.trash.spawn(this.keys, 450, 10);
+                }
+
+                return true;
+            }
+        }
+
+        return false;
     }
 
     correctCheck(gameObject, c) {
@@ -138,13 +209,16 @@ class GameScene extends Phaser.Scene {
         this.score += 100;
         this.sound.play(this.soundKeys[0]);
         this.scoreText.setText('Score: ' + this.score);
+        document.cookie = "score=" + this.score;
     }
     updateLives() {
         this.cameras.main.flash(250, 255, 0, 0);
         this.lives--;
         this.sound.play(this.soundKeys[1]);
         this.livesText.setText('Lives: ' + this.lives);
+
         if (this.lives < 1) {
+            this.roundEnded = true;;
             this.scene.start('game_over');
         }
     }
