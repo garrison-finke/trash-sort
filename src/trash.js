@@ -18,12 +18,12 @@ class Trash extends Phaser.GameObjects.Image {
 
         this.setInteractive();
         scene.input.setDraggable(this);
+        this.isDragging = false;
 
-        this.on('dragstart', 
-            function (pointer) {
+        this.on('dragstart', function (pointer) {
+                this.isDragging = true;
                 this.body.setAllowGravity(false);
                 this.body.setVelocity(0, 0);
-
                 this.setCrinkled(true); // keeps crinkle when held down
             }
         );

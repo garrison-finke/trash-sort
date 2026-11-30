@@ -2,8 +2,13 @@ import Phaser from 'phaser';
 import {colors} from '../colors.js';
 import {Button} from '../button.js';
 import {levelDetails} from '../levels.js';
+import { preloadSound } from '../preloading.js';
 
 class LevelSelectScene extends Phaser.Scene {
+
+    preload() {
+        this.click = preloadSound(this)[0];
+    }
 
     create() {
         let levelSelect = this;
@@ -36,6 +41,8 @@ class LevelSelectScene extends Phaser.Scene {
             );       
 
             levelButton.on('pointerdown', function () {
+                levelSelect.sound.play(levelSelect.click);
+
                 // The registry stores data that other scenes can access.
                 // Remember this choice for starting and replaying the game.
                 levelSelect.registry.set('selectedLevel', levelKey);
@@ -51,6 +58,7 @@ class LevelSelectScene extends Phaser.Scene {
         let backButton = new Button(levelSelect, 450, 750, 'BACK');
 
         backButton.on('pointerdown', function () {
+                levelSelect.sound.play(levelSelect.click);
                 levelSelect.scene.start('menu');
             });
         levelSelect.add.existing(backButton);
