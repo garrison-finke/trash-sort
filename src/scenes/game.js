@@ -128,26 +128,27 @@ class GameScene extends Phaser.Scene {
     correctCheck(gameObject, c) {
         if(gameObject.texture.key[0] == c) {
             this.updateScore();
-            this.sound.play(this.soundKeys[0]);
         } else {
             this.updateLives();
-            this.sound.play(this.soundKeys[1]);
         }
         this.trash.spawn(this.keys, 450, 10);
     }
     updateScore() {
+        this.cameras.main.flash(250, 0, 255, 0);
         this.score += 100;
+        this.sound.play(this.soundKeys[0]);
         this.scoreText.setText('Score: ' + this.score);
     }
     updateLives() {
+        this.cameras.main.flash(250, 255, 0, 0);
         this.lives--;
+        this.sound.play(this.soundKeys[1]);
         this.livesText.setText('Lives: ' + this.lives);
         if (this.lives < 1) {
             this.scene.start('game_over');
         }
     }
 
-    
 }
 
 export {GameScene};
