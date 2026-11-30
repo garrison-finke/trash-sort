@@ -1,7 +1,12 @@
 import Phaser from "phaser";
 import { Button } from "../button.js";
+import { preloadSound } from "../preloading.js";
 
 class HowToPlayScene extends Phaser.Scene {
+  preload() {
+    this.click = preloadSound(this)[0];
+  }
+
   create() {
     let howToPlay = this;
 
@@ -32,6 +37,8 @@ class HowToPlayScene extends Phaser.Scene {
 
     let playButton = new Button(howToPlay, 450, 650, "PLAY");
     playButton.on("pointerdown", function () {
+      howToPlay.sound.play(howToPlay.click);
+
       // Start the regular level even if a building was selected earlier.
       howToPlay.registry.set("selectedLevel", "regular");
       howToPlay.scene.start("game");
@@ -40,6 +47,7 @@ class HowToPlayScene extends Phaser.Scene {
 
     let backButton = new Button(howToPlay, 450, 755, "BACK");
     backButton.on("pointerdown", function () {
+      howToPlay.sound.play(howToPlay.click);
       howToPlay.scene.start("menu");
     });
     howToPlay.add.existing(backButton);

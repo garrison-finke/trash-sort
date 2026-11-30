@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { colors } from '../colors.js'
 import { Button } from '../button.js';
-import { preloadTrash } from '../preloading.js';
+import { preloadTrash, preloadSound } from '../preloading.js';
 import { trashInfo } from '../trashInfo.js';
 
 
@@ -14,6 +14,7 @@ class GalleryScene extends Phaser.Scene {
 
     preload() {
         this.keys = preloadTrash(this);
+        this.click = preloadSound(this)[0];
     }
 
     create() {
@@ -66,6 +67,7 @@ class GalleryScene extends Phaser.Scene {
         let trashButton = new Button(gallery, 100, 170, 'Trash');
         trashButton.on('pointerdown',
             function (pointer) {
+                gallery.sound.play(gallery.click);
                 gallery.showItems('trash');
             }
         );
@@ -74,6 +76,7 @@ class GalleryScene extends Phaser.Scene {
         let recyclingButton = new Button(gallery, 310, 170, 'Recycling');
         recyclingButton.on('pointerdown',
             function (pointer) {
+                gallery.sound.play(gallery.click);
                 gallery.showItems('recycling');
             }
         );
@@ -82,6 +85,7 @@ class GalleryScene extends Phaser.Scene {
         let organicsButton = new Button(gallery, 545, 170, 'Organics');
         organicsButton.on('pointerdown',
             function (pointer) {
+                gallery.sound.play(gallery.click);
                 gallery.showItems('organics');
             }
         );
@@ -90,6 +94,7 @@ class GalleryScene extends Phaser.Scene {
         let specialtyButton = new Button(gallery, 775, 170, 'Specialty');
         specialtyButton.on('pointerdown',
             function (pointer) {
+                gallery.sound.play(gallery.click);
                 gallery.showItems('specialty');
             }
         );
@@ -98,6 +103,7 @@ class GalleryScene extends Phaser.Scene {
         let backButton = new Button(gallery, 450, 840, 'BACK');
         backButton.on('pointerdown',
             function (pointer) {
+                gallery.sound.play(gallery.click);
                 gallery.scene.start('menu');
             }
         );
@@ -158,6 +164,7 @@ class GalleryScene extends Phaser.Scene {
 
         let info = trashInfo[key];
 
+        gallery.sound.play(gallery.click);
 
         gallery.itemNameText.setText(info.name);
 

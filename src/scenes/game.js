@@ -207,18 +207,18 @@ class GameScene extends Phaser.Scene {
     updateScore() {
         this.cameras.main.flash(250, 0, 255, 0);
         this.score += 100;
-        this.sound.play(this.soundKeys[0]);
+        this.sound.play(this.soundKeys[1]);
         this.scoreText.setText('Score: ' + this.score);
         document.cookie = "score=" + this.score;
     }
     updateLives() {
         this.cameras.main.flash(250, 255, 0, 0);
         this.lives--;
-        this.sound.play(this.soundKeys[1]);
+        this.sound.play(this.soundKeys[2]);
         this.livesText.setText('Lives: ' + this.lives);
 
         if (this.lives < 1) {
-            this.roundEnded = true;;
+            this.roundEnded = true;
             this.scene.start('game_over');
         }
     }
