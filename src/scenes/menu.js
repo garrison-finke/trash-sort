@@ -20,7 +20,7 @@ class MenuScene extends Phaser.Scene {
         const centerX = width / 2;
         const centerY = height / 2;
 
-        document.body.style.backgroundColor = colors.emeraldGreen40;
+        document.body.style.backgroundColor = Phaser.Display.Color.IntegerToColor(colors.emeraldGreen40).rgba;
         document.body.style.backgroundImage = 'none'; 
 
         const logo = menu.add.image(centerX, centerY - 150, 'logo');

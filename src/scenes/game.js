@@ -52,21 +52,15 @@ class GameScene extends Phaser.Scene {
         this.keys = preloadTrash(this);
         preloadBins(this);
 
-        // this looks so bad rn :sob: but keeping it for later. 
-        //this.load.image('paper-background', import.meta.env.BASE_URL + 'backgrounds/paper.jpg');
-
         this.soundKeys = preloadSound(this);
     }
 
     create() {
         let game = this;
 
-        /*
-        const paperBackground = game.add.image(0, 0, 'paper-background')
-        paperBackground.setOrigin(0, 0);
-        paperBackground.setDisplaySize(game.scale.width, game.scale.height);
-        paperBackground.setDepth(-100);
-        */
+        const width = game.scale.width;
+        const binSpacing = (width - 200) / 3;
+
        
         const configuredItems = levelItems[game.selectedLevel];
 
@@ -83,9 +77,9 @@ class GameScene extends Phaser.Scene {
     });
 
         let recyclingBin = new Phaser.GameObjects.Image(this, 100, 750, 'recycling-bin');
-        let organicsBin = new Phaser.GameObjects.Image(this, 333, 750, 'organics-bin');
-        let specialtyBin = new Phaser.GameObjects.Image(this, 567, 750, 'specialty-bin');
-        let trashBin = new Phaser.GameObjects.Image(this, 800, 750, 'trash-bin')
+        let organicsBin = new Phaser.GameObjects.Image(this, 100 + binSpacing, 750, 'organics-bin');
+        let specialtyBin = new Phaser.GameObjects.Image(this, 100 + binSpacing * 2, 750, 'specialty-bin');
+        let trashBin = new Phaser.GameObjects.Image(this, width - 100, 750, 'trash-bin')
 
         recyclingBin.setScale(0.33);
         organicsBin.setScale(0.25);
@@ -118,7 +112,12 @@ class GameScene extends Phaser.Scene {
         this.add.existing(this.livesText)
 
         this.trash = new Trash(this);
-        this.trash.spawn(this.keys, 450, 10); 
+        this.trash.spawn(this.keys, this.scale.width / 2, 10); 
+
+/*         // Debug hitbox visualization. Must delete the block comment method and the one line in update()
+        this.showHitboxes = true;
+        this.hitboxGraphics = this.add.graphics();
+        this.hitboxGraphics.setDepth(100); */
 
         this.moveLeftKey = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.A);
         this.moveRightKey = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.D);
@@ -138,6 +137,7 @@ class GameScene extends Phaser.Scene {
     }
 
     update() {
+        //this.drawHitboxes(); // only enable if debugging hitboxes
         const fastDropPressed = Phaser.Input.Keyboard.JustDown(this.fastDropKey)
         if (this.roundEnded || !this.trash || this.trash.isDragging) {
             return;
@@ -152,7 +152,7 @@ class GameScene extends Phaser.Scene {
             this.updateLives();
 
             if (!this.roundEnded) {
-                this.trash.spawn(this.keys, 450, 10);
+                this.trash.spawn(this.keys, this.scale.width / 2, 10);
             }
             return;
         }
@@ -186,7 +186,7 @@ class GameScene extends Phaser.Scene {
                 this.correctCheck(this.trash, bin.category);
 
                 if (!this.roundEnded) {
-                    this.trash.spawn(this.keys, 450, 10);
+                    this.trash.spawn(this.keys, this.scale.width / 2, 10);
                 }
 
                 return true;
@@ -202,7 +202,6 @@ class GameScene extends Phaser.Scene {
         } else {
             this.updateLives();
         }
-        this.trash.spawn(this.keys, 450, 10);
     }
     updateScore() {
         this.cameras.main.flash(250, 0, 255, 0);
@@ -223,176 +222,48 @@ class GameScene extends Phaser.Scene {
         }
     }
 
+    // Hitbox debugging
+/*     drawHitboxes() {
+        this.hitboxGraphics.clear();
+
+        if (!this.showHitboxes) {
+            return;
+        }
+
+        // Draw the trash hitbox
+        const trashBounds = this.trash.getBounds();
+
+        this.hitboxGraphics.lineStyle(2, 0xff0000, 1);
+        this.hitboxGraphics.strokeRect(
+            trashBounds.x,
+            trashBounds.y,
+            trashBounds.width,
+            trashBounds.height
+        );
+
+        // Draw the center of the item
+        this.hitboxGraphics.fillStyle(0xff0000, 1);
+        this.hitboxGraphics.fillCircle(
+            trashBounds.centerX,
+            trashBounds.centerY,
+            4
+        );
+
+        // Draw each bin's hitbox 
+        for (const bin of this.bins) {
+            const binBounds = bin.image.getBounds();
+
+            this.hitboxGraphics.lineStyle(2, 0x00ff00, 1);
+            this.hitboxGraphics.strokeRect(
+                binBounds.x,
+                binBounds.y,
+                binBounds.width,
+                binBounds.height
+            );
+        }
+    } */
+
 }
 
 export {GameScene};
 
-/*
-// We will change this to be scalable based on the user viewpoer dimensions, for now just keep it static.
-var config = {
-    type: Phaser.AUTO,
-    width: 900,
-    height: 900,
-    backgroundColor: 'rgb(219, 189, 232)',
-    physics: {
-        default: 'arcade',
-        arcade: {
-            gravity: {y: 100},
-            debug: false
-        }
-    },
-    scene: {
-        preload: preload,
-        create: create,
-        update: update
-    }
-};
-
-document.getElementById('downloadHighScores').addEventListener('click', () => {
-    let file = '';
-    for(let i = 0; i < highScores.length; i++){
-        file += '\n' + highScores[i] + ',';
-    }
-    const blob = new Blob([file], { type: 'text/plain;charset=utf-8' });
-    const link = document.createElement('a');
-    link.href = URL.createObjectURL(blob);
-    link.download = `HighScores.txt`;
-    link.style.display = 'none';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(link.href);
-});
-
-
-document.getElementById('loadHighScores').addEventListener('change', function(event) {
-    const file = event.target.files[0];
-        
-    if (!file) {
-        return;
-    }
-
-    const reader = new FileReader();
-
-    reader.onload = function(e) {
-        const contents = e.target.result;
-            
-        highScores = [];
-        const split = contents.split("\n");
-        for(let i = 1; i < split.length; i++){
-            highScores.push(Number(split[i].split(",")[0]));
-        }
-    };
-    reader.readAsText(file);
-});
-*/ 
-/*
-    endGame() {
-        gameOver = true;
-        gameStarted = false;
-        if (trash != null) {
-            trash.destroy();
-            trash = null;
-        }
-
-        recyclingBin.setVisible(false);
-        compostBin.setVisible(false);
-        specialtyBin.setVisible(false);
-        trashBin.setVisible(false);
-        scoreText.setVisible(false);
-        livesText.setVisible(false);
-
-        highScores.push(score);
-
-        thumbnailText.setVisible(false); // temp
-
-            // Game over message
-        scene.add.text(450, 200, 'Game Over!', {
-            fontSize: '64px',
-            color: '#000000'
-        })
-        .setOrigin(0.5)
-        .setName('gameOverText');
-
-        scene.add.text(450, 275, 'Final Score: ' + score, {
-            fontSize: '32px',
-            color: '#000000'
-        })
-        .setOrigin(0.5)
-        .setName('finalScoreText');
-
-        scene.add.text(450, 375, 'High Scores', {
-            fontSize: '48px',
-            color: '#000000'
-        })
-        .setOrigin(0.5)
-        .setName('highScoreText');
-
-        var highestScores = [];
-        for(let i = 0; i < highScores.length; i++){
-            if(i == 0 || highScores[i] > highestScores[0]){
-                highestScores.splice(0, 0, highScores[i]);
-            }
-            else if(i == 1 || highScores[i] > highestScores[1]){
-                highestScores.splice(1, 0, highScores[i]);
-            }
-            else if(i == 2 || highScores[i] > highestScores[2]){
-                highestScores.splice(2, 0, highScores[i]);
-            }
-            else if(i == 3 || highScores[i] > highestScores[3]){
-                highestScores.splice(3, 0, highScores[i]);
-            }
-            else if(i == 4 || highScores[i] > highestScores[4]){
-                highestScores.splice(4, 0, highScores[i]);
-            }
-        }
-        
-        scene.add.text(375, 500, '1: ' + highestScores[0] + '\n2: ' + highestScores[1] + '\n3: ' + highestScores[2] +
-            '\n4: ' + highestScores[3] + '\n5: ' + highestScores[4], {
-            fontSize: '32px',
-            color: '#000000'
-        })
-        .setOrigin(0.5)
-        .setName('highScoresText');
-
-
-        
-        document.getElementById('levelButtons').hidden = false;
-
-    }
-
-    restartGame() {  
-
-        score = 0;
-        lives = 3;
-        gameOver = false;
-        gameStarted = true;
-
-        scoreText.setText('Score: ' + score);
-        livesText.setText('Lives: ' + lives);
-
-        scoreText.setVisible(true);
-        livesText.setVisible(true);
-
-        recyclingBin.setVisible(true);
-        compostBin.setVisible(true);
-        specialtyBin.setVisible(true);
-        trashBin.setVisible(true);
-
-        thumbnailText.setVisible(true); //temp
-
-        scene.children.getByName('gameOverText')?.destroy();
-        scene.children.getByName('finalScoreText')?.destroy();
-        scene.children.getByName('highScoreText')?.destroy();
-        scene.children.getByName('highScoresText')?.destroy();
-
-
-        spawnTrash(450, 0);
-    }
-
-
-    */
-
-// var selectedLevel = null;
-
-// var highScores = [];

@@ -1,6 +1,7 @@
 import Phaser from "phaser";
 import { Button } from "../button.js";
 import { preloadSound } from "../preloading.js";
+import { colors } from "../colors.js";
 
 class HowToPlayScene extends Phaser.Scene {
   preload() {
@@ -9,9 +10,13 @@ class HowToPlayScene extends Phaser.Scene {
 
   create() {
     let howToPlay = this;
+    document.body.style.backgroundColor = Phaser.Display.Color.IntegerToColor(colors.mediumPurple40).rgba;
+
+    const width = howToPlay.scale.width;
+    const centerX = width / 2;
 
     howToPlay.add
-      .text(450, 150, "HOW TO PLAY", {
+      .text(centerX, 150, "HOW TO PLAY", {
         fontFamily: "avenir_demi",
         fontSize: "48px",
         color: "#510c76",
@@ -26,7 +31,7 @@ class HowToPlayScene extends Phaser.Scene {
     ].join("\n\n");
 
     howToPlay.add
-      .text(450, 365, instructions, {
+      .text(centerX, 365, instructions, {
         fontFamily: "avenir_regular",
         fontSize: "28px",
         color: "#000000",
@@ -35,7 +40,7 @@ class HowToPlayScene extends Phaser.Scene {
       })
       .setOrigin(0.5);
 
-    let playButton = new Button(howToPlay, 450, 650, "PLAY");
+    let playButton = new Button(howToPlay, centerX, 650, "PLAY");
     playButton.on("pointerdown", function () {
       howToPlay.sound.play(howToPlay.click);
 
@@ -45,7 +50,7 @@ class HowToPlayScene extends Phaser.Scene {
     });
     howToPlay.add.existing(playButton);
 
-    let backButton = new Button(howToPlay, 450, 755, "BACK");
+    let backButton = new Button(howToPlay, centerX, 755, "BACK");
     backButton.on("pointerdown", function () {
       howToPlay.sound.play(howToPlay.click);
       howToPlay.scene.start("menu");

@@ -57,7 +57,17 @@ class Trash extends Phaser.GameObjects.Image {
         this.setTexture(keys[index]);
         this.setX(x);
         this.setY(y);
-        this.setScale(0.5);
+
+        // No longer need to maually crop images to change size
+        const maxSize = 250;
+        let scale = Math.min(
+            maxSize / this.width,
+            maxSize / this.height,
+            0.5
+        );
+
+        this.setScale(scale);
+
         this.body.setVelocity(0, 0);
     }
 }

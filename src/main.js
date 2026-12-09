@@ -14,7 +14,7 @@ new Phaser.Game({
     type: Phaser.AUTO,
     width: 1200,
     height: 900,
-    backgroundColor: colors.coolGray70,
+    backgroundColor: colors.emeraldGreen20,
     scene: [
         new MenuScene('menu'), 
         new GameScene('game'), 

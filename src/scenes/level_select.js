@@ -12,8 +12,10 @@ class LevelSelectScene extends Phaser.Scene {
 
     create() {
         let levelSelect = this;
+        const width = levelSelect.scale.width;
+        const centerX = width / 2; 
 
-        levelSelect.add.text(450, 150, 'Location Select', {
+        levelSelect.add.text(centerX, 150, 'Location Select', {
                 fontFamily: 'avenir_regular',
                 fontSize: '48px',
                 color: Phaser.Display.Color.IntegerToColor(colors.black).rgba
@@ -26,7 +28,7 @@ class LevelSelectScene extends Phaser.Scene {
         for (let [levelKey, details] of Object.entries(levelDetails)) {
             let levelButton = new Button(
                 levelSelect,
-                450,
+                centerX,
                 buttonY,
                 details.label,
 
@@ -55,7 +57,7 @@ class LevelSelectScene extends Phaser.Scene {
             buttonY += 95;
         }
 
-        let backButton = new Button(levelSelect, 450, 750, 'BACK');
+        let backButton = new Button(levelSelect, centerX, 750, 'BACK');
 
         backButton.on('pointerdown', function () {
                 levelSelect.sound.play(levelSelect.click);

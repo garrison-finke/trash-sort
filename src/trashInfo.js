@@ -127,6 +127,10 @@ const trashInfo = {
     name: "Plastic Utensils",
     description: "These are standard plastic utensils so are made using non-recycleable plastics. You can tell they are standard since there is no indication that they are compostable. Due to this, they go in the trash.",
   },
+    "trash-straw": {
+    name: "Red Plastic Straw",
+    description: "Red plastic straws from Scooter's belong in the trash. Unlike the other disposable food service items at Scooter's, these straws are not compostable.",
+  },
 };
 
 export { trashInfo };

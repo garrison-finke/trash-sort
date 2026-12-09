@@ -11,27 +11,30 @@ class GameOverScene extends Phaser.Scene {
     create() {
         let gameOver = this;
 
+        const width = gameOver.scale.width;
+        const centerX = width / 2;
+
         if(Number(getCookie("score")) > Number(getCookie("highScore"))){
             document.cookie = "highScore=" + Number(getCookie("score"));
         }
         
-        this.add.text(450, 200, 'Game Over!', {
+        this.add.text(centerX, 200, 'Game Over!', {
                 fontFamily: 'avenir_regular',
                 fontSize: '64px',
                 color: '#000000'
             }).setOrigin(0.5);
-        this.add.text(450, 270, 'Your Score: ' + getCookie("score"), {
+        this.add.text(centerX, 270, 'Your Score: ' + getCookie("score"), {
                 fontFamily: 'avenir_regular',
                 fontSize: '32px',
                 color: '#000000'
             }).setOrigin(0.5);
-        this.add.text(450, 330, 'Your Personal Best: ' + getCookie("highScore"), {
+        this.add.text(centerX, 330, 'Your Personal Best: ' + getCookie("highScore"), {
                 fontFamily: 'avenir_regular',
                 fontSize: '32px',
                 color: '#000000'
             }).setOrigin(0.5);
         
-        let playAgainButton = new Button(gameOver, 450, 450, 'PLAY AGAIN');
+        let playAgainButton = new Button(gameOver, centerX, 450, 'PLAY AGAIN');
         playAgainButton.on('pointerdown',
             function (pointer) {
                 gameOver.scene.start('game');
@@ -39,7 +42,7 @@ class GameOverScene extends Phaser.Scene {
         );
         gameOver.add.existing(playAgainButton);
 
-        let quitButton = new Button(gameOver, 450, 550, 'QUIT');
+        let quitButton = new Button(gameOver, centerX, 550, 'QUIT');
         quitButton.on('pointerdown',
             function (pointer) {
                 gameOver.scene.start('menu');
