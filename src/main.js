@@ -5,15 +5,16 @@ import {GameOverScene} from './scenes/game_over.js';
 import {LevelSelectScene} from './scenes/level_select.js';
 import {GalleryScene} from './scenes/gallery.js';
 import {HowToPlayScene} from './scenes/how_to_play.js';
+import {colors} from './colors.js';
 
 
 
 
 new Phaser.Game({
     type: Phaser.AUTO,
-    width: 900,
+    width: 1200,
     height: 900,
-    backgroundColor: 'rgb(245, 240, 230)',
+    backgroundColor: colors.coolGray70,
     scene: [
         new MenuScene('menu'), 
         new GameScene('game'), 

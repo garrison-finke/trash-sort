@@ -26,19 +26,19 @@ class GalleryScene extends Phaser.Scene {
 
         // Outline that moves to the selected item.
         gallery.selectionOutline = gallery.add.rectangle(
-            0, 0, 90, 90
+            0, 0, 150, 120
         );
-        gallery.selectionOutline.setStrokeStyle(3, colors.black);
+        gallery.selectionOutline.setStrokeStyle(3, colors.mediumPurple0);
         gallery.selectionOutline.setVisible(false);
 
         // Background for the description area.
         gallery.add.rectangle(
-            450, 690, 800, 200, 0xffffff, 0.65
+            575, 690, 800, 200, colors.coolGray10, 0.65
         ).setStrokeStyle(2, colors.black);
 
         // Selected item's name.
         gallery.itemNameText = gallery.add.text(
-            80, 610, 'Select an item', {
+            220, 610, 'Select an item', {
             fontFamily: 'avenir_regular',
             fontSize: '28px',
             color: Phaser.Display.Color.IntegerToColor(colors.black).rgba
@@ -47,7 +47,7 @@ class GalleryScene extends Phaser.Scene {
 
         // Selected item's description.
         gallery.itemDescriptionText = gallery.add.text(
-            80, 655, 'Click an item to learn how to sort it.', {
+            220, 655, 'Click an item to learn how to sort it.', {
             fontFamily: 'avenir_regular',
             fontSize: '22px',
             color: Phaser.Display.Color.IntegerToColor(colors.black).rgba,
@@ -57,14 +57,14 @@ class GalleryScene extends Phaser.Scene {
         }
         );
 
-        gallery.add.text(450, 80, 'TRASH GALLERY', {
+        gallery.add.text(550, 80, 'TRASH GALLERY', {
             fontFamily: 'avenir_regular',
             fontSize: '48px',
             color: Phaser.Display.Color.IntegerToColor(colors.black).rgba
         }
         ).setOrigin(0.5);
 
-        let trashButton = new Button(gallery, 100, 170, 'Trash');
+        let trashButton = new Button(gallery, 200, 170, 'Trash');
         trashButton.on('pointerdown',
             function (pointer) {
                 gallery.sound.play(gallery.click);
@@ -73,7 +73,7 @@ class GalleryScene extends Phaser.Scene {
         );
         gallery.add.existing(trashButton);
 
-        let recyclingButton = new Button(gallery, 310, 170, 'Recycling');
+        let recyclingButton = new Button(gallery, 410, 170, 'Recycling');
         recyclingButton.on('pointerdown',
             function (pointer) {
                 gallery.sound.play(gallery.click);
@@ -82,7 +82,7 @@ class GalleryScene extends Phaser.Scene {
         );
         gallery.add.existing(recyclingButton);
 
-        let organicsButton = new Button(gallery, 545, 170, 'Organics');
+        let organicsButton = new Button(gallery, 645, 170, 'Organics');
         organicsButton.on('pointerdown',
             function (pointer) {
                 gallery.sound.play(gallery.click);
@@ -91,7 +91,7 @@ class GalleryScene extends Phaser.Scene {
         );
         gallery.add.existing(organicsButton);
 
-        let specialtyButton = new Button(gallery, 775, 170, 'Specialty');
+        let specialtyButton = new Button(gallery, 875, 170, 'Specialty');
         specialtyButton.on('pointerdown',
             function (pointer) {
                 gallery.sound.play(gallery.click);
@@ -100,7 +100,7 @@ class GalleryScene extends Phaser.Scene {
         );
         gallery.add.existing(specialtyButton);
 
-        let backButton = new Button(gallery, 450, 840, 'BACK');
+        let backButton = new Button(gallery, 550, 840, 'BACK');
         backButton.on('pointerdown',
             function (pointer) {
                 gallery.sound.play(gallery.click);
@@ -130,18 +130,20 @@ class GalleryScene extends Phaser.Scene {
 
         // Display up to five items per row.
         for (let i = 0; i < items.length; i++) {
-            let column = i % 5;
-            let row = Math.floor(i / 5);
+            let xSpacing = 175;
+            let ySpacing = 130;
+            let column = i % 6;
+            let row = Math.floor(i / 6);
 
-            let x = 150 + column * 150;
-            let y = 270 + row * 100;
+            let x = 150 + column * xSpacing; // spacing between two items side by side.
+            let y = 270 + row * ySpacing; // spacing between two items ontop. 
 
             let image = gallery.add.image(x, y, items[i]);
 
-            // Fit inside a 75 × 75 area without stretching the image.
+            // Fit inside a 150 × 150 area without stretching the image.
             let scale = Math.min(
-                75 / image.width,
-                75 / image.height
+                150 / image.width,
+                150 / image.height
             );
 
             image.setScale(scale);
