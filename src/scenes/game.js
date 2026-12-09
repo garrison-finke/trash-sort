@@ -20,6 +20,7 @@ class GameScene extends Phaser.Scene {
 
     init() {
         this.score = 0;
+        document.cookie = "score=" + this.score;
         this.lives = 3;
         this.roundEnded = false;
 
