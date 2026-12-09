@@ -65,7 +65,8 @@ const levelItems = {
         'trash-chip-bag',
         'trash-gum',
         'trash-ketchup-packet',
-        'trash-utensil'
+        'trash-utensil',
+        'trash-straw'
     ],
 
     // Schoenecker Center: engineering, arts, and STEAM Cafe
