@@ -53,7 +53,7 @@ class Trash extends Phaser.GameObjects.Image {
 
     spawn(keys, x, y) {
         this.setCrinkled(false);
-        let index = Math.floor(Math.random() * keys.length); // what if Math.random() gives 1.0
+        let index = Math.floor(Math.random() * keys.length); 
         this.setTexture(keys[index]);
         this.setX(x);
         this.setY(y);
@@ -98,7 +98,6 @@ function createCrinkleMap(scene) {
         for (let x = 0; x < size; x++) {
             const index = (y * size + x) * 4; // throwback to computer graphics drawing lines lowk #ebk
 
-            // troubles with getting folds to work, i jsut asked chatGPT and pasted
             // output without gaf
             const horizontalFold = (2 / Math.PI) * Math.asin(Math.sin(x * 0.18 + y * 0.10));
             const verticalFold = (2 / Math.PI) * Math.asin(Math.sin(y * 0.21 - x * 0.08)); 
@@ -122,22 +121,4 @@ function createCrinkleMap(scene) {
 
 export {Trash};
 
-/*
-let availableKeys;
-
-if (levelItems[selectedLevel] !== undefined && levelItems[selectedLevel] !== null) {
-    availableKeys = levelItems[selectedLevel];
-}
-else {
-    availableKeys = keys;
-}
-
-if (availableKeys.length === 0) {
-    console.error('No trash items configured for ' + selectedLevel);
-    return;
-}
-
-let index = Math.floor(Math.random() * availableKeys.length);
-let selectedItem = availableKeys[index];
-*/  
 
