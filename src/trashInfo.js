@@ -39,11 +39,11 @@ const trashInfo = {
   },
   "organics-flowers": {
     name: "Flowers",
-    description: "Flowers like this are entirely compostable since they are made entirely of plant matter.",
+    description: "Flowers like this are compostable since they are made entirely of plant matter.",
   },
   "organics-napkin": {
     name: "Crumpled Napkin",
-    description: "This napkin goes in the compost bin as it is just made out of biodegradeable paper.",
+    description: "This napkin goes in the compost bin as it is made out of biodegradeable paper.",
   },
   "organics-napkins": {
     name: "Napkins",
@@ -51,7 +51,7 @@ const trashInfo = {
   },
   "organics-plate": {
     name: "Compostable Plate",
-    description: "This plate goes in the organics bin as it is just made out of biodegradeable paper.",
+    description: "This plate goes in the organics bin as it is made out of biodegradeable paper.",
   },
   "organics-teabag": {
     name: "Tea Bag",
@@ -69,11 +69,11 @@ const trashInfo = {
   },
   "recycling-carton": {
     name: "Carton",
-    description: "Cartons like this can be recycled so they go in the recycling bin.",
+    description: "Cartons like this go in the recycling bin.",
   },
   "recycling-glass-bottle": {
     name: "Glass Bottle",
-    description: "Glass bottles go in the recycling since pure glass can be recycled.",
+    description: "Glass bottles go in the recycling since they are made of pure glass.",
   },
   "recycling-paper": {
     name: "Recyclable Paper",
