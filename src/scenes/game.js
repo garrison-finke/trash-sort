@@ -157,7 +157,7 @@ class GameScene extends Phaser.Scene {
             }
             return;
         }
-        const moveSpeed = 300;
+        const moveSpeed = 750;
         const fastDropSpeed = 1000;
         let direction = 0;
 
