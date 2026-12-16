@@ -9,15 +9,10 @@ const levelItems = {
         'organics-apple-core',
         'organics-cheeseburger',
         'organics-chicken-bone',
-        'organics-coffee-cup',
-        'organics-coffee-grounds',
-        'organics-coffee-sleeve',
         'organics-compost',
         'organics-cutlery',
         'organics-napkin',
         'organics-napkins',
-        'organics-plate',
-        'organics-teabag',
 
         // Drinks, delivery packaging, schoolwork, and laundry containers.
         'recycling-aluminum-can',
@@ -48,23 +43,17 @@ const levelItems = {
         'organics-coffee-grounds',
         'organics-coffee-sleeve',
         'organics-cutlery',
-        'organics-flowers',
         'organics-napkin',
         'organics-napkins',
-        'organics-plate',
         'organics-teabag',
 
         'recycling-aluminum-can',
         'recycling-cardboard',
-        'recycling-carton',
         'recycling-glass-bottle',
         'recycling-paper',
-        'recycling-plastic-containers',
 
-        'trash-catering-tray',
         'trash-chip-bag',
         'trash-gum',
-        'trash-ketchup-packet',
         'trash-utensil',
         'trash-straw'
     ],
@@ -81,15 +70,11 @@ const levelItems = {
 
         'recycling-aluminum-can',
         'recycling-cardboard',
-        'recycling-carton',
-        'recycling-glass-bottle',
         'recycling-paper',
-        'recycling-plastic-containers',
 
         'specialty-batteries',
         'specialty-computer-part',
         'specialty-lightbulb',
-        'specialty-plastic-bag',
 
         'trash-chip-bag',
         'trash-gum',
