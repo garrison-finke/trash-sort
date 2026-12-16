@@ -4,7 +4,7 @@ Trash Sort is a browser game developed for the Office of Sustainability at the U
 
 ## Play online
 
-[Play Trash Sort on GitHub Pages](https://garrison-finke.github.io/trash-sort/). Open the link in a browser to play without installing anything. You can also access the game link from [the capstone gallery website](https://garrison-finke.github.io/trash-sort/)
+[Play Trash Sort on GitHub Pages](https://garrison-finke.github.io/trash-sort/). Open the link in a browser to play without installing anything. You can also access the game link from [the capstone gallery website](https://ericaganske.github.io/capstoneGameGallery/index.html)
 
 - **How to Play** explains the controls and starts a general round.
 - **Location Select** lets you use the full item pool in General or practice with items you might find in Anderson Student Center, Schoenecker Hall North, or Schoenecker Center.
