@@ -82,7 +82,8 @@ const levelItems = {
     ]
 };
 
-// This is how we filter out what items show up on what level. null is everything.
+// This is how we filter out what items show up on what level. null is 
+// everything.
 
 // These settings control how each level appears.
 // The actual items for each level remain in levelItems above.

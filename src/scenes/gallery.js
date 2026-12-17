@@ -56,7 +56,8 @@ class GalleryScene extends Phaser.Scene {
 
         // Create field for selected item's description.
         gallery.itemDescriptionText = gallery.add.text(
-            descriptionLeft + 30, 655, 'Click an item to learn how to sort it.', {
+            descriptionLeft + 30, 655, 
+            'Click an item to learn how to sort it.', {
             fontFamily: 'avenir_regular',
             fontSize: '22px',
             color: Phaser.Display.Color.IntegerToColor(colors.black).rgba,
@@ -73,8 +74,13 @@ class GalleryScene extends Phaser.Scene {
         }).setOrigin(0.5);
 
 
-        // Create "Trash" button, set its behavior, and add it to the gallery scene
-        let trashButton = new Button(gallery, buttonSpacing * 0.5, 170, 'Trash');
+        // Create "Trash" button, set its behavior, and add it to the gallery 
+        // scene
+        let trashButton = new Button(
+            gallery, 
+            buttonSpacing * 0.5, 170, 
+            'Trash'
+        );
         trashButton.on('pointerdown',
             /**
              *  Play click sound and show trash items
@@ -86,8 +92,14 @@ class GalleryScene extends Phaser.Scene {
         );
         gallery.add.existing(trashButton);
 
-        // Create "Recycling" button, set its behavior, and add it to the gallery scene
-        let recyclingButton = new Button(gallery, buttonSpacing * 1.5, 170, 'Recycling');
+        // Create "Recycling" button, set its behavior, and add it to the gallery 
+        // scene
+        let recyclingButton = new Button(
+            gallery, 
+            buttonSpacing * 1.5, 
+            170, 
+            'Recycling'
+        );
         recyclingButton.on('pointerdown',
             /**
              * Play click sound and show recycling items
@@ -99,8 +111,14 @@ class GalleryScene extends Phaser.Scene {
         );
         gallery.add.existing(recyclingButton);
         
-        // Create "Organics" button, set its behavior, and add it to the gallery scene
-        let organicsButton = new Button(gallery, buttonSpacing * 2.5, 170, 'Organics');
+        // Create "Organics" button, set its behavior, and add it to the gallery 
+        // scene
+        let organicsButton = new Button(
+            gallery, 
+            buttonSpacing * 2.5,
+             170, 
+             'Organics'
+        );
         organicsButton.on('pointerdown',
             /**
              * Play click sound and show recycling items
@@ -113,8 +131,14 @@ class GalleryScene extends Phaser.Scene {
         gallery.add.existing(organicsButton);
 
         
-        // Create "Specialty" button, set its behavior, and add it to the gallery scene
-        let specialtyButton = new Button(gallery, buttonSpacing * 3.5, 170, 'Specialty');
+        // Create "Specialty" button, set its behavior, and add it to the 
+        // gallery scene
+        let specialtyButton = new Button(
+            gallery, 
+            buttonSpacing * 3.5, 
+            170, 
+            'Specialty'
+        );
         specialtyButton.on('pointerdown',
             /**
              * Play click sound and show specialty items
@@ -126,7 +150,8 @@ class GalleryScene extends Phaser.Scene {
         );
         gallery.add.existing(specialtyButton);
 
-        // Create "BACK" button, set its behavior, and add it to the gallery scene
+        // Create "BACK" button, set its behavior, and add it to the gallery 
+        // scene
         let backButton = new Button(gallery, centerX, 840, 'BACK');
         backButton.on('pointerdown',
             /**
@@ -142,7 +167,8 @@ class GalleryScene extends Phaser.Scene {
 
     /**
      * Show the trash items corresponding to the selected type
-     * @param {char} category - The character corresponding to the selected trash type
+     * @param {char} category - The character corresponding to the selected 
+     * trash type
      */
     showItems(category) {
 
@@ -183,7 +209,8 @@ class GalleryScene extends Phaser.Scene {
             // Center current row
             let startX = (width - (itemsInRow - 1) * xSpacing) / 2;
             
-            // Calculate x and y coordinates of the image and add it to the gallery
+            // Calculate x and y coordinates of the image and add it to the 
+            // gallery
             let x = startX + column * xSpacing;
             let y = 270 + row * ySpacing;
             let image = gallery.add.image(x, y, items[i]);
@@ -203,8 +230,10 @@ class GalleryScene extends Phaser.Scene {
                  * Set behavior on click
                  */
                 function () {
-                    gallery.showDescription(image.texture.key);             // Show newly selected item description
-                    gallery.selectionOutline.setPosition(image.x, image.y); // Move the outline to the selected image.
+                    // Show newly selected item description
+                    gallery.showDescription(image.texture.key);
+                    // Move the outline to the selected image. 
+                    gallery.selectionOutline.setPosition(image.x, image.y); 
                     gallery.selectionOutline.setVisible(true);
                 }
             );
@@ -219,10 +248,14 @@ class GalleryScene extends Phaser.Scene {
      */
     showDescription(key) {
         let gallery = this;
-        let info = trashInfo[key];                             // Access the information for the selected item
-        gallery.sound.play(gallery.click);                     // Play click sound
-        gallery.itemNameText.setText(info.name);               // Update the text showing the selected item's name
-        gallery.itemDescriptionText.setText(info.description); // Update the text showing the selected item's description
+        // Access the information for the selected item
+        let info = trashInfo[key];
+        // Play click sound
+        gallery.sound.play(gallery.click);
+        // Update the text showing the selected item's name                
+        gallery.itemNameText.setText(info.name);  
+        // Update the text showing the selected item's description             
+        gallery.itemDescriptionText.setText(info.description);
     }
 }
 

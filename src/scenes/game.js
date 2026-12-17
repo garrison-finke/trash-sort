@@ -16,8 +16,10 @@ class GameScene extends Phaser.Scene {
         this.organicsBin;          // The compost bin image
         this.specialtyBin;         // The specialty bin image
         this.trashBin;             // The trash bin image
-        this.moveSpeed = 750;      // The base speed of the trash moving to the side
-        this.fastDropSpeed = 1000; // The speed of the trash falling if being fast dropped
+        // The base speed of the trash moving to the side
+        this.moveSpeed = 750;      
+        // The speed of the trash falling if being fast dropped
+        this.fastDropSpeed = 1000; 
     }
 
     init() {
@@ -79,9 +81,11 @@ class GameScene extends Phaser.Scene {
 
         game.availableKeys = game.keys.filter(
             /**
-             * Determine which keys belong to the level and make sure that they exist
+             * Determine which keys belong to the level and make sure that they 
+             * exist
              * @param {String} key - the key to be checked
-             * @returns true if the key belongs to the level and the texture exists, false otherwise
+             * @returns true if the key belongs to the level and the texture 
+             * exists, false otherwise
              */
             function (key) {
                 let belongsToLevel = false;
@@ -97,10 +101,30 @@ class GameScene extends Phaser.Scene {
         );
 
         // Create each of the bins and add them to the bottom of the game scene
-        let recyclingBin = new Phaser.GameObjects.Image(this, 100, 750, 'recycling-bin');
-        let organicsBin = new Phaser.GameObjects.Image(this, 100 + binSpacing, 750, 'organics-bin');
-        let specialtyBin = new Phaser.GameObjects.Image(this, 100 + binSpacing * 2, 750, 'specialty-bin');
-        let trashBin = new Phaser.GameObjects.Image(this, width - 100, 750, 'trash-bin')
+        let recyclingBin = new Phaser.GameObjects.Image(
+            this, 
+            100,
+            750, 
+            'recycling-bin'
+        );
+        let organicsBin = new Phaser.GameObjects.Image(
+            this, 
+            100 + binSpacing, 
+            750, 
+            'organics-bin'
+        );
+        let specialtyBin = new Phaser.GameObjects.Image(
+            this, 
+            100 + binSpacing * 2, 
+            750, 
+            'specialty-bin'
+        );
+        let trashBin = new Phaser.GameObjects.Image(
+            this, 
+            width - 100, 
+            750, 
+            'trash-bin'
+        );
 
         // Scale each of the bins so that they are about the same size
         recyclingBin.setScale(0.33);
@@ -145,16 +169,23 @@ class GameScene extends Phaser.Scene {
         this.trash.spawn(this.keys, this.scale.width / 2, 10); 
 
         /*      
-        // Debug hitbox visualization. Must delete the block comment method and the one line in update()
+        // Debug hitbox visualization. Must delete the block comment method and
+        // the one line in update()
         this.showHitboxes = true;
         this.hitboxGraphics = this.add.graphics();
         this.hitboxGraphics.setDepth(100);
         */
 
         // Add keyboard inputs
-        this.moveLeftKey = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.A);
-        this.moveRightKey = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.D);
-        this.fastDropKey = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.SPACE);
+        this.moveLeftKey = this.input.keyboard.addKey(
+            Phaser.Input.Keyboard.KeyCodes.A
+        );
+        this.moveRightKey = this.input.keyboard.addKey(
+            Phaser.Input.Keyboard.KeyCodes.D
+        );
+        this.fastDropKey = this.input.keyboard.addKey(
+            Phaser.Input.Keyboard.KeyCodes.SPACE
+        );
 
         // Keep the side walls solid and leave the top and bottom open.
         this.physics.world.setBoundsCollision(true, true, false, false);
@@ -233,7 +264,8 @@ class GameScene extends Phaser.Scene {
                 this.correctCheck(this.trash, bin.category);
 
                 if (!this.roundEnded) {
-                    this.trash.spawn(this.keys, this.scale.width / 2, 10); // Spawn a new trash
+                    // Spawn a new trash
+                    this.trash.spawn(this.keys, this.scale.width / 2, 10); 
                 }
 
                 return true;
@@ -250,9 +282,11 @@ class GameScene extends Phaser.Scene {
      */
     correctCheck(gameObject, c) {
         if(gameObject.texture.key[0] == c) {
-            this.updateScore(); // If the trash is in the correct bin, increment score
+            // If the trash is in the correct bin, increment score
+            this.updateScore(); 
         } else {
-            this.updateLives(); // If the trash isn't in the correct bin, decrement lives
+            // If the trash isn't in the correct bin, decrement lives
+            this.updateLives(); 
         }
     }
 

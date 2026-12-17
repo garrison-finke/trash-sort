@@ -22,7 +22,9 @@ class Trash extends Phaser.GameObjects.Image {
         // Add the crinkle map to the image as a filter. Add no displacement or
         // padding, and ensure the object starts uncrinkled.
         this.enableFilters();
-        this.crinkleFilter = this.filters.internal.addDisplacement('crinkle-map', 0, 0);
+        this.crinkleFilter = this.filters.internal.addDisplacement(
+            'crinkle-map', 0, 0
+        );
         this.crinkleFilter.setPaddingOverride(null);
         this.crinkleFilter.setActive(false);
 
@@ -34,22 +36,28 @@ class Trash extends Phaser.GameObjects.Image {
         this.on('dragstart',
             /**
              * Set behavior of image when the drag begins
-             * @param {Phaser.Input.Pointer} pointer - The cursor performing the drag
              */
-            function (pointer) {
-                this.isDragging = true;           // Update dragging flag
-                this.body.setAllowGravity(false); // Cancels effect of gravity on the object
-                this.body.setVelocity(0, 0);      // Removes velocity accumulated by gravity
-                this.setCrinkled(true);           // Keeps crinkle when held down
+            function () {
+                // Update dragging flag
+                this.isDragging = true;     
+                // Cancels effect of gravity on the object      
+                this.body.setAllowGravity(false); 
+                // Removes velocity accumulated by gravity
+                this.body.setVelocity(0, 0);    
+                 // Keeps crinkle when held down  
+                this.setCrinkled(true);          
             }
         );
 
         this.on('drag', 
             /**
              * Set behavior of image when dragged
-             * @param {Phaser.Input.Pointer} pointer - The cursor performing the drag
-             * @param {float} dragX - X coordinate that the object has been dragged to
-             * @param {float} dragY - Y coordinate that the object has been dragged to
+             * @param {Phaser.Input.Pointer} pointer - The cursor performing 
+             * the drag
+             * @param {float} dragX - X coordinate that the object has been 
+             * dragged to
+             * @param {float} dragY - Y coordinate that the object has been 
+             * dragged to
              */
             function (pointer, dragX, dragY) {
                 // Object moves with the cursor as it is dragged
@@ -108,7 +116,8 @@ class Trash extends Phaser.GameObjects.Image {
 
 /**
  * creates a crinkle map texture which can be applied to images in the scene
- * @param {Phaser.Scene} scene - The scene for which the crinkle map is being created
+ * @param {Phaser.Scene} scene - The scene for which the crinkle map is being 
+ * created
  * @returns none (exits early if crinkle map already exists)
  */
 function createCrinkleMap(scene) {
@@ -132,8 +141,10 @@ function createCrinkleMap(scene) {
     for (let y = 0; y < size; y++) {
         for (let x = 0; x < size; x++) {
             const index = (y * size + x) * 4;
-            const horizontalFold = (2 / Math.PI) * Math.asin(Math.sin(x * 0.18 + y * 0.10));
-            const verticalFold = (2 / Math.PI) * Math.asin(Math.sin(y * 0.21 - x * 0.08)); 
+            const arcsin = Math.asin(Math.sin(x * 0.18 + y * 0.10));
+            const horizontalFold = (2 / Math.PI) * arcsin;
+            arcsin = Math.asin(Math.sin(y * 0.21 - x * 0.08))
+            const verticalFold = (2 / Math.PI) * arcsin; 
             pixels.data[index] = Math.round(128 + horizontalFold * 110);
             pixels.data[index + 1] = Math.round(128 + verticalFold * 110);
             pixels.data[index + 2] = 128;

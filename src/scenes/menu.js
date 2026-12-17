@@ -25,7 +25,8 @@ class MenuScene extends Phaser.Scene {
         const centerY = height / 2;
 
         // Set background color of scene
-        document.body.style.backgroundColor = Phaser.Display.Color.IntegerToColor(colors.mediumPurple40).rgba;
+        document.body.style.backgroundColor = Phaser.Display.Color
+            .IntegerToColor(colors.mediumPurple40).rgba;
         document.body.style.backgroundImage = 'none'; 
 
         // Add Trash Sort logo to scene
@@ -33,11 +34,18 @@ class MenuScene extends Phaser.Scene {
         const logoscale = Math.min(600 / logo.width, 220 / logo.height);
         logo.setScale(logoscale);
 
-        // Create "HOW TO PLAY" button, set its behavior, and add it to the scene
-        let howToPlayButton = new Button(menu, centerX, centerY, 'HOW TO PLAY');
+        // Create "HOW TO PLAY" button, set its behavior, and add it to the 
+        // scene
+        let howToPlayButton = new Button(
+            menu, 
+            centerX, 
+            centerY, 
+            'HOW TO PLAY'
+        );
         howToPlayButton.on('pointerdown', 
             /**
-             * Play sound and switch to corresponding scene when button is clicked
+             * Play sound and switch to corresponding scene when button is 
+             * clicked
              */
             function() {
                 menu.sound.play(menu.click);
@@ -46,11 +54,18 @@ class MenuScene extends Phaser.Scene {
         );
         menu.add.existing(howToPlayButton);
 
-        // Create "LOCATION SELECT" button, set its behavior, and add it to the scene
-        let levelSelectButton = new Button(menu, centerX, centerY + 100, 'LOCATION SELECT');
+        // Create "LOCATION SELECT" button, set its behavior, and add it to the 
+        // scene
+        let levelSelectButton = new Button(
+            menu, 
+            centerX, 
+            centerY + 100, 
+            'LOCATION SELECT'
+        );
         levelSelectButton.on('pointerdown',
             /**
-             * Play sound and switch to corresponding scene when button is clicked
+             * Play sound and switch to corresponding scene when button is 
+             * clicked
              */
             function () {
                 menu.sound.play(menu.click);
@@ -59,11 +74,18 @@ class MenuScene extends Phaser.Scene {
         );
         menu.add.existing(levelSelectButton);
 
-        // Create "TRASH GALLERY" button, set its behavior, and add it to the scene
-        let trashGalleryButton = new Button(menu, centerX, centerY + 200, 'TRASH GALLERY');
+        // Create "TRASH GALLERY" button, set its behavior, and add it to the 
+        // scene
+        let trashGalleryButton = new Button(
+            menu, 
+            centerX, 
+            centerY + 200, 
+            'TRASH GALLERY'
+        );
         trashGalleryButton.on('pointerdown', 
             /**
-             * Play sound and switch to corresponding scene when button is clicked
+             * Play sound and switch to corresponding scene when button is 
+             * clicked
              */
             function () {
                 menu.sound.play(menu.click);

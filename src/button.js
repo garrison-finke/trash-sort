@@ -6,20 +6,34 @@ import {colors} from './colors.js'
  */
 class Button extends Phaser.GameObjects.Container {
     constructor(
-        scene,                                    // The scene in which the button resides
-        x,                                        // The x position of the button
-        y,                                        // The y position of the button
-        label,                                    // The button text
-        pointeroutFont = 'avenir_regular',        // The font of the button text when not being hovered over
-        pointeroutColor = colors.white,           // The color of the main area of the button when not being hovered over
-        pointeroverFont = 'avenir_demi',          // The font that the button text changes to when hovered over
-        pointeroverColor = colors.mediumPurple50, // The color the main area of the button changes to when hovered over
-        fontSize = '48px',                        // The button text's font size
-        fontColor = colors.black,                 // The color of the button text
-        borderColor = colors.darkPurple,          // The border color of the button
-        borderThickness = 4,                      // The thickness of the border
-        horizontalPadding = 20,                   // Horizontal padding added to the button
-        verticalPadding = 10                      // Vertical padding added to the button
+        // The scene in which the button resides
+        scene,             
+        // The x position of the button                       
+        x,
+        // The y position of the button                                        
+        y,             
+        // The button text                           
+        label,   
+        // The font of the button text when not being hovered over                                 
+        pointeroutFont = 'avenir_regular', 
+        // The color of the main area of the button when not being hovered over       
+        pointeroutColor = colors.white,      
+        // The font that the button text changes to when hovered over     
+        pointeroverFont = 'avenir_demi',      
+        // The color the main area of the button changes to when hovered over    
+        pointeroverColor = colors.mediumPurple50, 
+        // The button text's font size
+        fontSize = '48px',              
+        // The color of the button text          
+        fontColor = colors.black,         
+        // The border color of the button        
+        borderColor = colors.darkPurple,    
+        // The thickness of the border      
+        borderThickness = 4,           
+        // Horizontal padding added to the button           
+        horizontalPadding = 20,        
+        // Vertical padding added to the button           
+        verticalPadding = 10                      
     ) {
         super(scene);
 

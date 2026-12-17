@@ -23,28 +23,43 @@ class GameOverScene extends Phaser.Scene {
         }
         
         // Add header text to the scene
-        this.add.text(centerX, 200, 'Game Over!', {
+        this.add.text(
+            centerX, 
+            200, 
+            'Game Over!', {
             fontFamily: 'avenir_regular',
             fontSize: '64px',
             color: '#000000'
         }).setOrigin(0.5);
 
         // Add earned score below the header
-        this.add.text(centerX, 270, 'Your Score: ' + getCookie("score"), {
+        this.add.text(
+            centerX, 
+            270, 
+            'Your Score: ' + getCookie("score"), {
             fontFamily: 'avenir_regular',
             fontSize: '32px',
             color: '#000000'
         }).setOrigin(0.5);
 
         // Add high score below the earned score
-        this.add.text(centerX, 330, 'Your Personal Best: ' + getCookie("highScore"), {
+        this.add.text(
+            centerX, 
+            330, 
+            'Your Personal Best: ' + getCookie("highScore"), {
             fontFamily: 'avenir_regular',
             fontSize: '32px',
             color: '#000000'
         }).setOrigin(0.5);
         
-        // Create "PLAY AGAIN" button, set its behavior, and add it to the screen
-        let playAgainButton = new Button(gameOver, centerX, 450, 'PLAY AGAIN');
+        // Create "PLAY AGAIN" button, set its behavior, and add it to the 
+        // screen
+        let playAgainButton = new Button(
+            gameOver, 
+            centerX, 
+            450, 
+            'PLAY AGAIN'
+        );
         playAgainButton.on('pointerdown',
             function () {
                 /**
@@ -56,7 +71,12 @@ class GameOverScene extends Phaser.Scene {
         gameOver.add.existing(playAgainButton);
 
         // Create "QUIT" button, set its behavior, and add it to the screen
-        let quitButton = new Button(gameOver, centerX, 550, 'QUIT');
+        let quitButton = new Button(
+            gameOver, 
+            centerX, 
+            550, 
+            'QUIT'
+        );
         quitButton.on('pointerdown',
             /**
              * Switch to the menu scene

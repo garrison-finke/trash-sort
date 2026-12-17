@@ -5,16 +5,33 @@
  * @param {Phaser.Scene} scene - The scene which the fonts will be loaded for
  */
 function preloadFonts(scene) {
-    scene.load.font('avenir_regular', 'assets/fonts/Avenir_Next_LT_Pro_Regular.otf', 'opentype');
-    scene.load.font('avenir_demi', 'assets/fonts/Avenir_Next_LT_Pro_Demi.otf', 'opentype');
-    scene.load.font('bodoni_regular', 'assets/fonts/BodoniModa_9pt-Regular.ttf', 'truetype');
-    scene.load.font('bodoni_semibold', 'assets/fonts/BodoniModa_9pt-SemiBold.ttf', 'truetype');
+    scene.load.font(
+        'avenir_regular', 
+        'assets/fonts/Avenir_Next_LT_Pro_Regular.otf',
+        'opentype'
+    );
+    scene.load.font(
+        'avenir_demi', 
+        'assets/fonts/Avenir_Next_LT_Pro_Demi.otf', 
+        'opentype'
+    );
+    scene.load.font(
+        'bodoni_regular', 
+        'assets/fonts/BodoniModa_9pt-Regular.ttf', 
+        'truetype'
+    );
+    scene.load.font(
+        'bodoni_semibold', 
+        'assets/fonts/BodoniModa_9pt-SemiBold.ttf', 
+        'truetype'
+    );
 }
 
 /**
  * Load the trash images so that they can be displayed by the scene
  * @param {Phaser.Scene} scene - The scene which the images will be loaded for
- * @returns the list of keys by which the different trash types can be referenced
+ * @returns the list of keys by which the different trash types can be 
+ * referenced
  */
 function preloadTrash(scene) {
     let keys = [];

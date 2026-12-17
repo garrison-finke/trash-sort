@@ -75,7 +75,8 @@ class LevelSelectScene extends Phaser.Scene {
         let backButton = new Button(levelSelect, centerX, 750, 'BACK');
         backButton.on('pointerdown', 
             /**
-             * Play sound and switch to corresponding scene when button is clicked
+             * Play sound and switch to corresponding scene when button is 
+             * clicked
              */
             function () {
                 levelSelect.sound.play(levelSelect.click);
