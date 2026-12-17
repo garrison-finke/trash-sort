@@ -8,8 +8,10 @@ import {HowToPlayScene} from './scenes/how_to_play.js';
 import {colors} from './colors.js';
 
 
-
-
+/**
+ * Entry point to the program. Sets the basic properties of the game as a whole
+ * and constructs/indexes each of the scenes.
+ */
 new Phaser.Game({
     type: Phaser.AUTO,
     width: 1200,

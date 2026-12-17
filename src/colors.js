@@ -1,8 +1,18 @@
+
+/**
+ * Integer (hexadecimal) values for the University of St. Thomas' brand colors
+ * https://one.stthomas.edu/sites/brand-hub/sitepagemodern/248163/brand-colors#tints
+ */
 const colors = {
+
     black: 0x000000,
     white: 0xffffff,
+
     darkPurple: 0x510c76,
+
     brightPurple: 0x9e28b5,
+
+    // Medium Purple and its tints
     mediumPurple100: 0x8348ad,
     mediumPurple90: 0x9059b5,
     mediumPurple80: 0x9d6bbd,
@@ -13,6 +23,8 @@ const colors = {
     mediumPurple30: 0xdac5e6,
     mediumPurple20: 0xe6d8ee,
     mediumPurple10: 0xf2eaf6,
+
+    // Cool Gray and its tints
     coolGray100: 0x98999b,
     coolGray90: 0x9ea1af,
     coolGray80: 0xa8abae,
@@ -23,6 +35,8 @@ const colors = {
     coolGray30: 0xdddedf,
     coolGray20: 0xe8e9e9,
     coolGray10: 0xf3f3f3,
+
+    // Emerald Green and its tints
     emeraldGreen100: 0x4c9c2e,
     emeraldGreen90: 0x60a644,
     emeraldGreen80: 0x73b059,

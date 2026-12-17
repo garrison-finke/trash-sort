@@ -1,3 +1,9 @@
+
+/** 
+ * Load the St. Thomas brand fonts: Avenir Next LT Pro Regular & Demi, and 
+ * BodoniModa Regular & Semibold so that they can be used by a scene
+ * @param {Phaser.Scene} scene - The scene which the fonts will be loaded for
+ */
 function preloadFonts(scene) {
     scene.load.font('avenir_regular', 'assets/fonts/Avenir_Next_LT_Pro_Regular.otf', 'opentype');
     scene.load.font('avenir_demi', 'assets/fonts/Avenir_Next_LT_Pro_Demi.otf', 'opentype');
@@ -5,6 +11,11 @@ function preloadFonts(scene) {
     scene.load.font('bodoni_semibold', 'assets/fonts/BodoniModa_9pt-SemiBold.ttf', 'truetype');
 }
 
+/**
+ * Load the trash images so that they can be displayed by the scene
+ * @param {Phaser.Scene} scene - The scene which the images will be loaded for
+ * @returns the list of keys by which the different trash types can be referenced
+ */
 function preloadTrash(scene) {
     let keys = [];
     let trash = import.meta.glob('../public/assets/trash/*.png');
@@ -17,6 +28,10 @@ function preloadTrash(scene) {
     return keys;
 }
 
+/**
+ * Load the bin images so that they can be displayed by the scene
+ * @param {Phaser.Scene} scene - The scene which the images will be loaded for
+ */
 function preloadBins(scene) {
     let bins = import.meta.glob('../public/assets/bins/*.png');
     Object.entries(bins).forEach(([path]) => {
@@ -26,6 +41,11 @@ function preloadBins(scene) {
     });
 }
 
+/**
+ * Load the sounds so that they can be played by the scene
+ * @param {Phaser.Scene} scene - The scene which the sounds will be loaded for
+ * @returns the list of keys by which the different sounds can be referenced
+ */
 function preloadSound(scene) {
     let keys = [];
     let sounds = import.meta.glob('../public/assets/sound/*.mp3');

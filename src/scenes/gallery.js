@@ -8,28 +8,31 @@ import { trashInfo } from '../trashInfo.js';
 class GalleryScene extends Phaser.Scene {
 
     constructor(key) {
-        super(key);
-        this.keys = [];
+        super(key);     // Construct the Phaser Scene
+        this.keys = []; // The list of keys for trash images
     }
 
+    // Load the trash icons and click sound into the scene
     preload() {
         this.keys = preloadTrash(this);
         this.click = preloadSound(this)[0];
     }
 
     create() {
+
         let gallery = this;
-        //console.log('Gallery trash images:', gallery.keys);
         
+        // Save width and x coordinate of center
         const width = gallery.scale.width;
         const centerX = width / 2;
-        const buttonSpacing = width / 4;
 
+        // Set other appearance parameters
+        const buttonSpacing = width / 4;
         const descriptionWidth = width * 0.85;
         const descriptionLeft = centerX - descriptionWidth / 2;
 
+        // Collection of items currently displayed in the gallery
         gallery.itemImages = gallery.add.group();
-
 
         // Outline that moves to the selected item.
         gallery.selectionOutline = gallery.add.rectangle(
@@ -40,19 +43,18 @@ class GalleryScene extends Phaser.Scene {
 
         // Background for the description area.
         gallery.add.rectangle(
-            centerX, 690, descriptionWidth, 200, colors.coolGray10, 0.65)
-            .setStrokeStyle(2, colors.black);
+            centerX, 690, descriptionWidth, 200, colors.coolGray10, 0.65
+        ).setStrokeStyle(2, colors.black);
             
-        // Selected item's name.
+        // Create field for selected item's name.
         gallery.itemNameText = gallery.add.text(
             descriptionLeft + 30, 610, 'Select an item', {
             fontFamily: 'avenir_regular',
             fontSize: '28px',
             color: Phaser.Display.Color.IntegerToColor(colors.black).rgba
-        }
-        );
+        });
 
-        // Selected item's description.
+        // Create field for selected item's description.
         gallery.itemDescriptionText = gallery.add.text(
             descriptionLeft + 30, 655, 'Click an item to learn how to sort it.', {
             fontFamily: 'avenir_regular',
@@ -61,55 +63,76 @@ class GalleryScene extends Phaser.Scene {
             wordWrap: {
                 width: descriptionWidth - 60
             }
-        }
-        );
+        });
 
+        // Add scene header text
         gallery.add.text(centerX, 80, 'TRASH GALLERY', {
             fontFamily: 'avenir_regular',
             fontSize: '48px',
             color: Phaser.Display.Color.IntegerToColor(colors.black).rgba
-        }
-        ).setOrigin(0.5);
+        }).setOrigin(0.5);
 
+
+        // Create "Trash" button, set its behavior, and add it to the gallery scene
         let trashButton = new Button(gallery, buttonSpacing * 0.5, 170, 'Trash');
         trashButton.on('pointerdown',
-            function (pointer) {
+            /**
+             *  Play click sound and show trash items
+             */
+            function () {
                 gallery.sound.play(gallery.click);
                 gallery.showItems('trash');
             }
         );
         gallery.add.existing(trashButton);
 
+        // Create "Recycling" button, set its behavior, and add it to the gallery scene
         let recyclingButton = new Button(gallery, buttonSpacing * 1.5, 170, 'Recycling');
         recyclingButton.on('pointerdown',
-            function (pointer) {
+            /**
+             * Play click sound and show recycling items
+             */
+            function () {
                 gallery.sound.play(gallery.click);
                 gallery.showItems('recycling');
             }
         );
         gallery.add.existing(recyclingButton);
-
+        
+        // Create "Organics" button, set its behavior, and add it to the gallery scene
         let organicsButton = new Button(gallery, buttonSpacing * 2.5, 170, 'Organics');
         organicsButton.on('pointerdown',
-            function (pointer) {
+            /**
+             * Play click sound and show recycling items
+             */
+            function () {
                 gallery.sound.play(gallery.click);
                 gallery.showItems('organics');
             }
         );
         gallery.add.existing(organicsButton);
 
+        
+        // Create "Specialty" button, set its behavior, and add it to the gallery scene
         let specialtyButton = new Button(gallery, buttonSpacing * 3.5, 170, 'Specialty');
         specialtyButton.on('pointerdown',
-            function (pointer) {
+            /**
+             * Play click sound and show specialty items
+             */
+            function () {
                 gallery.sound.play(gallery.click);
                 gallery.showItems('specialty');
             }
         );
         gallery.add.existing(specialtyButton);
 
+        // Create "BACK" button, set its behavior, and add it to the gallery scene
         let backButton = new Button(gallery, centerX, 840, 'BACK');
         backButton.on('pointerdown',
-            function (pointer) {
+            /**
+             * Play click sound and switch to the menu scene
+             */
+            function () {
                 gallery.sound.play(gallery.click);
                 gallery.scene.start('menu');
             }
@@ -117,14 +140,19 @@ class GalleryScene extends Phaser.Scene {
         gallery.add.existing(backButton);
     }
 
+    /**
+     * Show the trash items corresponding to the selected type
+     * @param {char} category - The character corresponding to the selected trash type
+     */
     showItems(category) {
+
         let gallery = this;
 
+        // Set constants used for spacing items in the gallery
         const width = gallery.scale.width;
         const columns = 6;
         const xSpacing = width / columns;
         const ySpacing = 130;
-
 
         // Reset the previous selection when switching categories.
         gallery.selectionOutline.setVisible(false);
@@ -141,7 +169,7 @@ class GalleryScene extends Phaser.Scene {
             return key.startsWith(category + '-');
         });
 
-        // Display up to 6 items per row
+        // Display up to {columns} items per row
         for (let i = 0; i < items.length; i++) {
             let column = i % columns;
             let row = Math.floor(i / columns);
@@ -154,10 +182,10 @@ class GalleryScene extends Phaser.Scene {
 
             // Center current row
             let startX = (width - (itemsInRow - 1) * xSpacing) / 2;
-
+            
+            // Calculate x and y coordinates of the image and add it to the gallery
             let x = startX + column * xSpacing;
             let y = 270 + row * ySpacing;
-
             let image = gallery.add.image(x, y, items[i]);
 
             // Fit inside a 150 × 130 area without stretching the image.
@@ -167,30 +195,34 @@ class GalleryScene extends Phaser.Scene {
             );
 
             image.setScale(scale);
+
+            // Allow trash items to be clicked
             image.setInteractive({ useHandCursor: true });
-
-            image.on('pointerdown', function (pointer) {
-                gallery.showDescription(image.texture.key);
-
-                // Move the outline to the selected image.
-                gallery.selectionOutline.setPosition(image.x, image.y);
-                gallery.selectionOutline.setVisible(true);
-            });
+            image.on('pointerdown', 
+                /**
+                 * Set behavior on click
+                 */
+                function () {
+                    gallery.showDescription(image.texture.key);             // Show newly selected item description
+                    gallery.selectionOutline.setPosition(image.x, image.y); // Move the outline to the selected image.
+                    gallery.selectionOutline.setVisible(true);
+                }
+            );
 
             gallery.itemImages.add(image);
         }
     }
 
+    /**
+     * Show the description for the selected trash item
+     * @param {String} key - the index of the selected trash item
+     */
     showDescription(key) {
         let gallery = this;
-
-        let info = trashInfo[key];
-
-        gallery.sound.play(gallery.click);
-
-        gallery.itemNameText.setText(info.name);
-
-        gallery.itemDescriptionText.setText(info.description);
+        let info = trashInfo[key];                             // Access the information for the selected item
+        gallery.sound.play(gallery.click);                     // Play click sound
+        gallery.itemNameText.setText(info.name);               // Update the text showing the selected item's name
+        gallery.itemDescriptionText.setText(info.description); // Update the text showing the selected item's description
     }
 }
 
