@@ -1,0 +1,163 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{hyperref}
+\usepackage{float}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \vspace*{2in}
+
+    {\Huge\bfseries Trash Sort\par}
+    \vspace{0.4in}
+    {\Large Technical Design Document\par}
+
+    \vspace{0.8in}
+    {\large
+        Stan Katane\\
+        Jack Johnson\\
+        Garrison Finke\\
+        Carson Logelin\par
+    }
+    \vfill
+
+    {\large
+        CISC 480 -- Senior Capstone\\
+        Section 1\\
+        Dr.\ Jimenez Pazmino\\
+        Submitted December 18, 2026\par
+    }
+\end{titlepage}
+
+\tableofcontents
+
+\clearpage
+
+\section{Architecture Design}
+Trash Sort's gameplay and user interface fully operates in a single web app that doesn't connect to any backend servers \cite{trash-sort-repo}. This gives students the ability to access our game easily through a web browser and the codebase deployment is much simpler than if we made a downloaded executable. Phaser 4 takes care of much of the game's functionality like rendering, physics and user inputs \cite{phaser}. As a result of this decision, we used a client-sided monolithic application for our architecture design diagram~\ref{fig:architecture} as seen below. \cite{architecture-slides}. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{C4 Diagrams/Architecture pattern diagram.png}
+    \caption{Architecture Pattern Diagram}
+    \label{fig:architecture}
+\end{figure}
+
+
+\section{System Context}
+For Trash Sort, students at St. Thomas are the primary users whilst the Office of sustainability is our community partner. We designed the game to support the partner's goal of educating students about proper waste disposal. Deploying the game on the web via GitHub Pages allows the game to be easily accessed without needing any installations or extra steps to play. \cite{github-pages}. The diagram~\ref{fig:levelone} follows the system context level of the C4 model. \cite{c4-model}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=.8\linewidth]{C4 Diagrams/Level One.png}
+    \caption{C4 Level One Diagram}
+    \label{fig:levelone}
+\end{figure}
+
+\section{Container Diagram}
+Trash Sort is a single web application built with JavaScript, HTML, CSS and Phaser 4 \cite{trash-sort-repo}. We did not need a separate backend or database since the game's current requirements can be delivered in just the browser. Deploying through GitHub Pages makes the deployment straightforward and the infrastructure easier to maintain for future developers. The diagram~\ref{fig:leveltwo} follows the container level of the C4 model \cite{c4-model}.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{C4 Diagrams/Level Two.png}
+    \caption{C4 Level Two Diagram}
+    \label{fig:leveltwo}
+\end{figure}
+\clearpage
+
+\section{Component Diagram}
+We split TrashSort into scenes and JavaScript modules for better maintainability and code legibility \cite{trash-sort-repo}. The way we separated level configurations, objects and how we load assets, makes editing the codebase easier in response to feedback from our partners. The codebase structure allowed future devs to expand the application without needing to make major changes to the codebase. The diagram~\ref{fig:levelthree} follows the Component level of the C4 model \cite{c4-model}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{C4 Diagrams/Level Three.png}
+    \caption{C4 Level Three Diagram}
+    \label{fig:levelthree}
+\end{figure}
+\clearpage
+
+\section{UML Class Diagram}
+The class diagram's main focus is \texttt{GameScene} and \texttt{Trash} due to the fact that they are the central pieces to the game's waste sorting mechanics. They inherit existing Phaser classes to make use of the framework's rendering and scenes, saving us the time and effort to code it up from scratch. The separation also helps distinguish gameplay management from the behavior of individual trash objects. The diagram~\ref{fig:levelfour} uses UML class notation as covered in our software design course material \cite{design-slides}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{C4 Diagrams/Level Four.png}
+    \caption{C4 Level Four Diagram}
+    \label{fig:levelfour}
+\end{figure}
+\clearpage
+
+\section{UML Sequence Diagram}
+The sequence~\ref{fig:sequence} goes through player input during a sort attempt. It goes through Sorting validation, scoring, and life management. It is all managed through \texttt{GameScene} and the \texttt{Trash} object is represented as an interactive waste item \cite{trash-sort-repo}. This design provides immediate feedback to players, supporting the game's educational purpose of reinforcing correct waste disposal.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=.9\linewidth]{Other Diagrams/C4 Modeling - Behavior Diagram_Sequence.png}
+    \caption{UML Sequence Diagram}
+    \label{fig:sequence}
+\end{figure}
+\clearpage
+
+\section{UML Activity Diagram}
+This diagram~\ref{fig:activity} goes through the gameplay loop and decision making process. The user gets awarded points for correct sorting and removes lives for incorrect/missed items \cite{trash-sort-repo}. This decision model encourages students to recognize proper waste disposal methods while maintaining an engaging and replayable experience. 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Other Diagrams/C4 Modeling - UML Activity Diagram.png}
+    \caption{UML Activity Diagram}
+    \label{fig:activity}
+\end{figure}
+\clearpage
+
+\section{Logical Data Model}
+Trash Sort uses JS data structures and browser cookies instead of a database \cite{trash-sort-repo}. In the diagram below~\ref{fig:datamodel}, we separated level configurations and educational descriptions from gameplay logic because it makes it easier to update campus specific content as waste sorting guidelines may change. Browser cookies allow score information to be retained locally without introducing additional server infrastructure.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Other Diagrams/C4 Modeling - Data Model.png}
+    \caption{Logical Data Model}
+    \label{fig:datamodel}
+\end{figure}
+\clearpage
+
+\section{Deployment Plan}
+We deployed Trash sort as a static webpage via GitHub pages. If you would like to deploy an updated version, fork the repository \cite{trash-sort-repo} and open it up in VS code. To download dependencies, open a terminal, type \texttt{npm install}, build the app using \texttt{npm run build} and then publish the generated files in GitHub pages. \\
+
+After you fully deploy the project, verify the game works properly. Ie gameplay, level selection scoring ,navigation and trash gallery all function correctly bug free. The application operated soley within the browser so no additional backend server or DBs need to be configured. Read more in \texttt{readme.md} in \cite{trash-sort-repo}.
+
+The deploy game can be accessed at: \url{https://garrison-finke.github.io/trash-sort/}
+
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{9}
+
+\bibitem{trash-sort-repo}
+Trash Sort project team, ``Trash Sort,'' GitHub repository.
+[Online]. Available: \url{https://github.com/garrison-finke/trash-sort}.
+[Accessed: December 17th, 2026].
+
+\bibitem{phaser}
+Phaser, ``Arcade Physics,'' Phaser Guide.
+Accessed: Dec. 17, 2026. [Online].
+Available: \url{https://www.phaser.io/oss/docs/phaser/concepts/physics/arcade}.
+
+\bibitem{architecture-slides}
+P. Jim\'enez, ``Software Architecture and Design,''
+CISC 480: Senior Capstone, University of St. Thomas,
+Fall 2026, lecture slides.
+
+\bibitem{github-pages}
+GitHub, ``What is GitHub Pages?'' GitHub Docs.
+Accessed: Dec. 17, 2026. [Online].
+Available: \url{https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages}.
+
+\bibitem{c4-model}
+S. Brown, ``The C4 model for visualising software architecture.''
+Accessed: Dec. 17, 2026. [Online].
+Available: \url{https://c4model.com/}.
+
+\bibitem{design-slides}
+P. Jim\'enez, ``Software Design,''
+CISC 480: Senior Capstone, University of St. Thomas,
+Fall 2026, lecture slides.
+
+\end{thebibliography}
+
+\end{document}
