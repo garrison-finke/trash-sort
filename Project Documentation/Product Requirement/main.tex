@@ -1,0 +1,109 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{hyperref}
+\usepackage{float}
+
+
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \vspace*{2in}
+
+    {\Huge\bfseries Trash Sort\par}
+    \vspace{0.4in}
+    {\Large Product Requirements\par}
+
+    \vspace{0.8in}
+    {\large
+        Stan Katane\\
+        Jack Johnson\\
+        Garrison Finke\\
+        Carson Logelin\par
+    }
+    \vfill
+
+    {\large
+        CISC 480 -- Senior Capstone\\
+        Section 1\\
+        Dr.\ Jimenez Pazmino\\
+        Submitted December 18, 2026\par
+    }
+\end{titlepage}
+
+\section{Use Cases}
+\subsection{Use Case 1: Interactive Waste Sorting}
+\begin{itemize}
+\item \textbf{Primary Actor:} UST Student
+\item \textbf{Preconditions:} Player has opened Trash Sort
+\item \textbf{Main Flow:}
+    \begin{itemize}
+        \item Player selects Play from the main menu
+        \item The player selects a campus location.
+        \item The game generates waste items associated with that location
+        \item The player moves each item into its corresponding bin
+        \item The game evaluates the selection and provides feedback.
+        \item The game continues until the player runs out of lives. 
+        \item \textbf{Alternative Flow: } If the player wrongly sorts and item, the game deducts a life and provides visual feedback.
+        \item \textbf{Postconditions: } The player receives their final score and can replay the game.
+    \end{itemize}
+\end{itemize}
+
+\subsection{Use Case 2: Trash Gallery}
+\begin{itemize}
+\item \textbf{Primary Actor:} Student / Office of Sustainability Rep.
+\item \textbf{Preconditions:} Actor has accessed the main menu
+\item \textbf{Main Flow:}
+    \begin{itemize}
+        \item Actor selects the Trash Gallery
+        \item Actor selects a waste category
+        \item The game displays corresponding waste items
+        \item The actor selects an item
+        \item The game displays info explaining the proper disposal of the item
+        \item \textbf{Alternative Flow: } The actor can switch categories or return to main menu.
+        \item \textbf{Postconditions: } The actor has access to educational info about proper waste disposal
+    \end{itemize}
+\end{itemize}
+\section{User Stories}
+\begin{enumerate}
+    \item As a player, I want the game to react to my inputs, so that I can navigate the menus and play the game.
+\begin{itemize}
+    \item Acceptance Criteria
+    \begin{itemize}
+        \item The game features a canvas that reads user inputs
+        \item All buttons can be clicked and bring the user to scenes
+        \item Players can grab the trash or use arrow keys to move it around the screen
+    \end{itemize}
+    \end{itemize}
+
+    \item As the Office of Sustainability, I want the game to be accessible from the game gallery, so that it can be easily accessed by students or OSI officers.
+\begin{itemize}
+    \item Acceptance Criteria
+    \begin{itemize}
+        \item The game appears in the game gallery page and can be accessed
+        \item The game features the proper tags and description, so that it can be found easily
+        \item The game maintains functionality when accessed through the game gallery
+    \end{itemize}
+    \end{itemize}
+    \item As a shareholder, I want the game to have a place where the trash can be viewed and read about, so that the game is educational.
+\begin{itemize}
+    \item Acceptance Criteria
+    \begin{itemize}
+        \item The game has a trash gallery that can be accessed through the main page
+        \item The gallery properly loads all trash and sorts the trash by types
+        \item When trash is clicked information about that trash is correctly displayed
+    \end{itemize}
+\end{itemize}
+\item As a player, I want the game to give me feedback on my actions,  so I can learn from my actions and know if they are correct or not.
+\begin{itemize}
+    \item Acceptance Criteria
+    \begin{itemize}
+        \item The game flashes green when trash is sorted correctly and red when sorted incorrectly
+        \item The game updates score when trash is placed in the correct bin
+        \item The game updates lives when trash is placed in the incorrect bin and ends when lives reaches 0
+    \end{itemize}
+\end{itemize}
+\end{enumerate}
+
+\end{document}

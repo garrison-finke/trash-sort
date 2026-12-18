@@ -1,0 +1,573 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{hyperref}
+\usepackage{float}
+
+\title{QA Activities Document}
+\author{Garrison Finke \\ Jack Johnson \\ Stan Katane \\ Carson Logelin}
+\date{December 18, 2026}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\section{Operating Environment}
+
+The following test cases were run on a desktop computer with:
+\begin{enumerate}
+\item 11th Gen Intel Core i7-11700F
+\item NVIDIA GeForce RTX 2060 6GB 
+\item 16GB DDR4 RAM
+\item 240GB SSD
+\item 1TB HDD
+\item Windows 11 Home
+\end{enumerate}
+
+The browser used was Chrome Version 159.0.8154.112 (Official Build) (64-bit) with no extensions
+
+The program was accessed from the GitHub Pages deployment at https://garrison-finke.github.io/trash-sort/
+
+\section{Test Cases}
+
+\subsection{Access}
+Start the following test cases from a new tab in the browser.
+
+\subsubsection{Opening the Game}
+Verify the URL of the product deployment.
+\begin{enumerate}
+\item Visit https://garrison-finke.github.io/trash-sort/
+\item Ensure that the webpage opens on the game's title screen
+\end{enumerate}
+The Title sceme of the game should appear immediately, consisting of a purple background, lighter purple interface, logo, and "How to Play", "Location Select" and "Trash Gallery" buttons.
+\newline \newline
+\textbf{Pass:} The product functions as expected.
+
+\subsubsection{Dependencies}
+The product should not require the download or installation of any dependencies.
+\begin{enumerate}
+\item Visit https://garrison-finke.github.io/trash-sort/
+\item Wait 5 seconds
+\item Verify that no downloads begin and no installation prompts appear.
+\end{enumerate}
+The product should sit idle.
+\newline \newline
+\textbf{Pass:} The product functions as expected.
+
+
+\subsection{Menu}
+Start the following test cases from the first scene that appears when the product page is visited.
+
+\subsubsection{Appearance}
+The Title scene should appear as designed.
+\begin{enumerate}
+\item The background should be purple
+\item The interface should be lighter purple
+\item The Trash Sort logo should appear first
+\item The "How to Play" button should appear below the logo
+\item The "Location Select" button should appear below the "How to Play" button
+\item The "Trash Gallery" button should appear below the "Location Select" button
+\item All elements should be horizontally centered in the browser window
+\item Ensure the previous items are in a light pink window in a purple background
+\end{enumerate}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\linewidth]{Figures/Title.png}
+    \caption{Title Scene}
+\end{figure}
+The scene should appear as shown and described with no distortions.
+\newline \newline
+\textbf{PASS:} The product functions as expected
+
+\subsubsection{Hover Over Buttons}
+Each button in the scene should react when hovered over.
+\begin{enumerate}
+\item Hover over the how to play button
+\item Verify that the box changes from white to purple
+\item Verify that the font changes from regular to bold
+\item Repeat for the Location Select and Trash Gallery buttons
+\end{enumerate}
+Each of the buttons should react when hovered over
+\newline \newline
+\textbf{PASS:} The product functions as expected.
+
+\subsubsection{"How to Play" Button}
+The "How to Play" button should change the active scene when clicked. The elements of the Title scene should no longer be visible.
+\begin{enumerate}
+\item Click the "How to Play" button
+\item Verify that the scene changes
+\end{enumerate}
+The active scene should switch from the Title to the How to Play scene. The elements of the Title scene should no longer be visible.
+\newline \newline
+\textbf{PASS:} The product functions as expected.
+
+\subsubsection{"Location Select" Button}
+The "Location Select" button should change the active scene when clicked.
+\begin{enumerate}
+\item Click the "Location Select" button
+\item Verify that the scene changes
+\end{enumerate}
+The active scene should switch from the Title to the Location Select scene. The elements of the Title scene should no longer be visible.
+\newline \newline
+\textbf{PASS:} The product functions as expected.
+
+\subsubsection{"Trash Gallery" Button}
+The "Trash Gallery" button should change the active scene when clicked.
+\begin{enumerate}
+\item Click the "Trash Gallery" button
+\item Verify that the scene changes
+\end{enumerate}
+The active scene should switch from the Title to the Trash Gallery scene. The elements of the Title scene should no longer be visible.
+\newline \newline
+\textbf{PASS:} The product functions as expected.
+
+
+\subsection{How to Play}
+Start the following test cases from the first scene that appears when the "How to Play" button is clicked on the title screen.
+
+\subsubsection{Appearance}
+The "How to Play" scene should appear as designed.
+\begin{enumerate}
+\item The background should be purple
+\item The interface should be lighter purple
+\item The "How to Play" header should appear first
+\item The instructions should appear below the "How to Play" header, with some space between each one
+\item The "Play" button should appear below the instructions
+\item The "Back" button should appear below the "Play" button
+\end{enumerate}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\linewidth]{Figures/How to Play.png}
+    \caption{Title Scene}
+\end{figure}
+The scene should appear as shown and described with no distortions.
+\newline \newline
+\textbf{PASS:} The product functions as intended.
+
+\subsubsection{Hover Over Buttons}
+The buttons in the how to play menu change color as an indication that you are hovering over them.
+\begin{enumerate}
+\item Check that the play button changes purple as you hover over it.
+\item Check that the back button changes purple as you hover over it.
+\end{enumerate}
+Each of the buttons should react when hovered over.
+\newline \newline
+\textbf{PASS:} The product functions as intended.
+
+\subsubsection{"Play" Button}
+Selecting the play button from the how to play menu begins a game.
+\begin{enumerate}
+\item Check that selecting the play button begins a round of trash sort
+\end{enumerate}
+The scene changes to the trash sort game.
+\newline \newline
+\textbf{PASS:} The product functions as intended.
+
+\subsubsection{"Back" Button}
+Selecting the back button from the how to play menu brings you back to the main menu.
+\begin{enumerate}
+\item Check that selecting the back button brings you back to the starting menu.
+\end{enumerate}
+The scene changes to the starting menu.
+\newline \newline
+\textbf{PASS:} The product functions as intended.
+
+
+\subsection{Location Select}
+Start the following test cases from the first scene that appears when the "LOCATION SELECT" button is clicked on the title screen.
+
+\subsubsection{Appearance}
+The proper screen should appear in the location select menu.
+\begin{enumerate}
+\item Check that the general button is at the top
+\item Check that the anderson student center button is below that button
+\item Check that the shoenecker hall north button is below that button
+\item Check that the shoenecker center button is below that button
+\end{enumerate}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\linewidth]{Figures/Location Select.png}
+    \caption{Title Scene}
+\end{figure}
+You should see the expected visuals.
+\newline \newline
+\textbf{PASS:} The product functions as intended.
+
+\subsubsection{Hover Over Buttons}
+The buttons in the location select menu change color as an indication that you are hovering over them.
+\begin{enumerate}
+\item Check that the "General" button changes purple when you hover over it.
+\item Check that the anderson student center button changes purple when you hover over it.
+\item Check that the shoenecker hall north button changes purple when you hover over it.
+\item Check that the shoenecker center button button changes purple when you hover over it.
+\end{enumerate}
+The buttons should react when hovered over.
+\newline \newline
+\textbf{PASS:} The product functions as intended.
+
+\subsubsection{General Button}
+Selecting the general button begins a game on the general location.
+\begin{enumerate}
+\item Check that selecting the play button begins a round of trash sort
+\item Check that the background is that of blooming trees so that you know the location is the general location
+\end{enumerate}
+The scene changes to the correct game location.
+\newline \newline
+\textbf{PASS:} The product functions as intended.
+
+\subsubsection{Anderson Student Center Button}
+Selecting the anderson student center button begins a game on the anderson student center location.
+\begin{enumerate}
+\item Check that selecting the play button begins a round of trash sort
+\item Check that the background is that of anderson student center so that you know the location is the anderson student center location
+\end{enumerate}
+The scene changes to the correct game location.
+\newline \newline
+\textbf{PASS:} The product functions as intended
+
+\subsubsection{Schoenecker Hall North Button}
+Selecting the schoenecker hall north button begins a game on the schoenecker hall north location.
+\begin{enumerate}
+\item Check that selecting the play button begins a round of trash sort
+\item Check that the background is that of schoenecker hall north so that you know the location is the schoenecker hall north location
+\end{enumerate}
+The scene changes to the correct game location.
+\newline \newline
+\textbf{PASS:} The product functions as intended
+
+\subsubsection{Schoenecker Center Button}
+Selecting the schoenecker center button begins a game on the schoenecker center location.
+\begin{enumerate}
+\item Check that selecting the play button begins a round of trash sort
+\item Check that the background is that of schoenecker center so that you know the location is the schoenecker center location
+\end{enumerate}
+The scene changes to the correct game location.
+\newline \newline
+\textbf{PASS:} The product functions as intended
+
+\subsubsection{Back Button}
+Selecting the back button from the how to play menu brings you back to the main menu.
+\begin{enumerate}
+\item Check that selecting the back button brings you back to the starting menu.
+\end{enumerate}
+The scene changes to the starting menu.
+\newline \newline
+\textbf{PASS:} The product functions as intended.
+
+
+\subsection{Trash Gallery}
+Start the following test cases from the first scene that appears when the "TRASH GALLERY" button is clicked on the title screen.
+
+\subsubsection{Appearance}
+The proper screen should appear in the trash gallery screen.
+\begin{enumerate}
+\item Make sure the trash gallery title is at the top
+\item Make sure the trash button is below the gallery title and to the left of the page
+\item Make sure the recycling button is below the gallery title and to the right of the trash button
+\item Make sure the organics button is below the gallery title and to the right of the recycling button
+\item Make sure the specialty button is below the gallery title and to the right of the organics button
+\item Make sure the placeholder box saying select an item appears
+\end{enumerate}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\linewidth]{Figures/Trash Gallery.png}
+    \caption{Title Scene}
+\end{figure}
+You should see the expected visuals
+\newline \newline
+\textbf{PASS:} The product functions as intended.
+
+\subsubsection{Receptacle Buttons}
+The waste items that get sorted in their respective bin appear when selecting that bin.
+\begin{enumerate}
+\item Check that 7 trash items appear when selecting the trash button
+\item Check that 6 recycling items appear when selecting the recycling button
+\item Check that 13 organic items appear when selecting the organics button
+\item Check that 4 specialty items appear when selecting the specialty button
+\end{enumerate}
+You should see the expected visuals.
+\newline \newline
+\textbf{PASS:} The product functions as intended.
+
+\subsubsection{Trash Icons}
+Selecting a trash item in a bin shows a description of why that items goes in the bin it does.
+\begin{enumerate}
+\item Select the trash button
+\item Select every trash item that appears and check that a unique description appears in the box below
+\item Select the recycling button
+\item Select every trash item that appears and check that a unique description appears in the box below
+\item Select the organic button
+\item Select every trash item that appears and check that a unique description appears in the box below
+\item Select the specialty button
+\item Select every trash item that appears and check that a unique description appears in the box below
+\end{enumerate}
+You should see the expected visuals.
+\newline \newline
+\textbf{PASS:} The product functions as intended.
+
+
+\subsection{Game}
+Start the following test cases from the first scene that appears when you begin playing the game from either the tutorial or selection a location from the location selector.
+\subsubsection{Appearance}
+The proper screen should appear when in the game.
+\begin{enumerate}
+\item Check that trash is appearing at the top middle of the screen
+\item Check that the recycling bin is at the bottom left
+\item Check that the organics bin is at the bottom to the right of the recycling bin
+\item Check that the specialty bin is at the bottom to the right of the organics bin
+\item Check that the trash bin is at the bottom to the right of the specialty bin
+\end{enumerate}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\linewidth]{Figures/Game.png}
+    \caption{Title Scene}
+\end{figure}
+The expected visuals should appear.
+\newline \newline
+\textbf{PASS:} The product functions as intended.
+
+\subsubsection{Click and Drag}
+Make sure that click and drag functions with the trash items.
+\begin{enumerate}
+\item Click and hold on a spawned piece of trash
+\item Make sure that the items stop where you are holding it
+\item Make sure the item has a crumpled visual effect
+\item Make sure you can move the item by dragging it around
+\item Make sure that once letting go the item proceeds to fall down again
+\end{enumerate}
+The expected functionality should occur.
+\newline \newline
+\textbf{PASS:} The product functions as intended.
+
+\subsubsection{Move with Keyboard}
+Make sure that keyboard controls function with the trash items.
+\begin{enumerate}
+\item See a piece of trash that appeared
+\item press the a key and make sure the trash items moves to the left
+\item press the d key and make sure the trash items moves to the right
+\item press the space bar and make sure the trash items moves down at a faster rate than it was previously
+\end{enumerate}
+The expected functionality should occur.
+\newline \newline
+\textbf{PASS:} The product functions as intended.
+
+\subsubsection{Litter}
+Some waste items are small enough to fall between the cracks of two waste bins. 
+\begin{enumerate}
+\item Make sure the game is actually running
+\item When an item spawn on the top, do not click it. Let it "soft drop"
+\item Depending on the item hitbox, it may or may not fall between two bins.
+\item if the item is too large, it will detect falling into either of the bins it touches (if touches two)
+\item if the item is too small, it will fall between the bins.
+\end{enumerate}
+If the hitbox is larger, the item will either be sorted correctly or incorrectly depending if the bin that detected it first 
+is the correct one or not. If the item is small, it will fall through and touch the bottom border of the game area and count as a miss and take a life. 
+\newline \newline
+\textbf{PASS:} The product functions as intended.
+
+\subsubsection{Drag to Bin}
+Waste items should interact properly with user mouse input.
+\begin{enumerate}
+\item Look for the waste item spawning on top of the screen. 
+\item Hover your mouse over the item, left click on it and hold the button to pause it's fall.
+\item Drag the item to any of the four bins.
+\item When item is ontop of a bin, let go of left click.
+\end{enumerate}
+Item should detect being touched by the bin, disappear from the game, produce proper sorted logic and then a new waste item spawn on top of the canvas.
+\newline \newline
+\textbf{PASS:} The product functions as intended.
+
+\subsubsection{Move to Bin}
+Waste items should interact properly with user keyboard input.
+\begin{enumerate}
+\item Look for the waste item spawning on top of the screen.
+\item use A to move the item left and D to move the item right. It should stay within the bounds of the canvas.
+\item Move the item over to drop onto any of the bins and watch it collide with one.
+\item With another item, do the previous step again but hold space to speed of the fall.
+\end{enumerate}
+When the item interacts with a waste bin without mouse input it should disappear from the game, produce proper sorted logic and then a new waste item spawn on top of the canvas.
+\newline \newline
+\textbf{PASS/FAIL:} ACTUAL RESULT
+
+\subsubsection{Drag to Side}
+Items being dragged off the canvas should stop at the edge of the canvas.
+\begin{enumerate}
+\item Click and hold on the trash.
+\item Move the cursor off the left side of the canvas.
+\item Move the cursor off the right side of canvas.
+\end{enumerate}
+When the cursor goes off screen the item should get caught at the edge of the canvas and remain fully visible
+\newline \newline
+\textbf{FAIL:} The item can be partly dragged off the right side of the screen.
+
+\subsubsection{Move to Side}
+The trash should remain on the canvas when moved to either side of the canvas using keyboard controls
+\begin{enumerate}
+\item Move trash all the way to the left using the keyboard.
+\item Move trash all the way to right using the keyboard.
+\end{enumerate}
+The item should get caught on the left side of the canvas and remain fully visible.
+\newline \newline
+\textbf{FAIL:}  Item can be moved partly off the right side of the screen.
+
+\subsubsection{Other Inputs}
+Only left click + drag, W, A and Space should affect the Trash items
+\begin{enumerate}
+\item When an item spawns, confirm that left click + drag, W, A works properly.
+\item Smash your keyboard (avoid the current controls) and see if anything happens. 
+\end{enumerate}
+Item should just fall down normally as if receiving no user input. 
+\newline \newline
+\textbf{PASS:} The product functions as intended.
+
+\subsubsection{Drag Bins}
+It should not be possible to drag the waste bins around.
+\begin{enumerate}
+\item Attempt to drag the recycling bin around
+\item Attempt to drag the organics bin around
+\item Attempt to drag the specialty bin around
+\item Attempt to drag the trash bin around
+\end{enumerate}
+None of the bins should move at all
+\newline \newline
+\textbf{PASS:} The product functions as intended.
+
+\subsubsection{Mixed Input}
+What happens when you hold onto a trash item and try to use keyboard controls at the same time?
+
+\begin{enumerate}
+\item When an item spawns hold onto it with your mouse
+\item Try to use keyboard controls (A, D and Space)
+\end{enumerate}
+Nothing should happen. Mouse input should take pririty over keyboard controls, so should behave as if no keyboard input being relayed. Keyboard controls also shouldn't "queue up" for when you let go either. 
+\newline \newline
+\textbf{PASS:} The product functions as intended.
+
+\subsubsection{Correct Feedback}
+
+The game should properly identify when an item gets correctly sorted and give 100 points. 
+\begin{enumerate}
+\item Use your mouse or keyboard to move the item towards a bin you know is correct.
+\item Have the item properly interact with the bin (ie if dragged, let go of the item ontop of the bin. If using K+M have the item drop ontop of the bin. 
+\end{enumerate}
+The item drops into the correct bin, the big green ding goes off, you gain 100 points and the item despawns.
+\newline \newline
+\textbf{PASS:} The product functions as intended.
+
+\subsubsection{Incorrect Feedback}
+The game should properly identify when an item gets incorrectly sorted and take away a life. 
+
+\begin{enumerate}
+\item Use your mouse or keyboard to move the item towards a bin you know is incorrect.
+\item Have the item properly interact with the bin (ie if dragged, let go of the item ontop of the bin. If using K+M have the item drop ontop of the bin. 
+\end{enumerate}
+The item drops into the wrong bin, the big red buzzer goes off, you lose a life and the item despawns. 
+\newline \newline
+\textbf{PASS:} The product functions as intended.
+
+
+\subsection{Game Over}
+Start the following test cases from the first scene that appears after the game concludes. Remember the score earned in the last play.
+
+\subsubsection{Appearance}
+Verify that the game over scene appears as designed.
+\begin{enumerate}
+\item The background should be the same as it was in the round of the game which just concluded.
+\item The interface should be light purple.
+\item "Game Over!" should appear in large letters.
+\item "Your Score:" followed by the score earned on the previous round should be below that.
+\item "Your Personal Best:" followed by the best score earned by the user should be below that.
+\item The "Play Again" button should appear below that.
+\item The "Quit" button should appear below that.
+\item All items should be center aligned.
+\end{enumerate}
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Figures/Game Over.png}
+    \caption{Game Over Scene} 
+\end{figure}
+The scene should appear as shown and described with no distortions.
+\newline \newline
+\textbf{PASS:} The product functions as expected.
+
+\subsubsection{Score}
+Verify the accuracy of the reported score
+\begin{enumerate}
+\item Check the number after "Your Score:"
+\end{enumerate}
+The score shown should be the score earned on the last play of the game. 
+\newline \newline
+\textbf{PASS:} The product functions as expected
+
+\subsubsection{Personal Best}
+The user's personal best should be saved in their browser via a cookie
+\begin{enumerate}
+\item Open another tab
+\item Go to https://garrison-finke.github.io/trash-sort/
+\item Click the "Location Select" button
+\item Click the "General" button
+\item Score fewer points than the personal best shown on the original game over screen
+\item End the game
+\end{enumerate}
+The high score shown in the new Game Over scene should be the same as that in the original Game Over scene 
+\newline \newline
+\textbf{PASS:} The product functions as expected.
+
+\subsubsection{Hover Over Buttons}
+Each button in the scene should react when hovered over.
+\begin{enumerate}
+\item Hover over the "Play Again" button.
+\item Verify that the box changes from white to purple.
+\item Verify that the font changes from regular to bold.
+\item Repeat for the "Quit" button.
+\end{enumerate}
+Both buttons should react to being hovered over as described.
+\newline \newline
+\textbf{PASS:} The product functions as expected.
+
+\subsubsection{"Play Again" Button}
+The "Play Again" button should change the active scene when clicked.
+\begin{enumerate}
+\item Click the "Play Again" button
+\item Listen for the click sound
+\item Verify that the scene changes
+\end{enumerate}
+The click sound effect should be played. The active scene should switch from the Game Over to the Game scene. The elements of the Game Over scene should no longer be visible. The background should be the same as it was in the previous play, indicating that the location hasn't changed.
+\newline \newline
+\textbf{FAIL:} The click sound does not play
+
+\subsubsection{"Quit" Button}
+The "Quit" button should change the active scene when clicked.
+\begin{enumerate}
+\item Click the "Quit" button
+\item Listen for the click sound
+\item Verify that the scene changes
+\end{enumerate}
+The click sound effect should be played. The active scene should switch from the Game Over to the Title scene. The elements of the Game Over scene should no longer be visible.
+\newline \newline
+\textbf{FAIL:} The click sound does not play
+
+
+\section{Defect Report}
+
+\noindent \textbf{Failed Test:} Drag to Side (Game)
+
+\noindent \textbf{Severity:} 2/5
+
+\noindent \textbf{Defect:} The item can be partly dragged off the right side of the screen.
+\newline \newline
+\noindent \textbf{Failed Test:} "Play Again" Button (Game Over) 
+
+\noindent \textbf{Severity:} 1/5
+
+\noindent \textbf{Defect:} Sound does not play
+\newline \newline
+\noindent \textbf{Failed Test:} "Quit" Button (Game Over) 
+
+\noindent \textbf{Severity:} 1/5
+
+\noindent \textbf{Defect:} Sound does not play
+
+
+
+
+\end{document}
