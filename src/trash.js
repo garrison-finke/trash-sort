@@ -141,7 +141,7 @@ function createCrinkleMap(scene) {
     for (let y = 0; y < size; y++) {
         for (let x = 0; x < size; x++) {
             const index = (y * size + x) * 4;
-            const arcsin = Math.asin(Math.sin(x * 0.18 + y * 0.10));
+            let arcsin = Math.asin(Math.sin(x * 0.18 + y * 0.10));
             const horizontalFold = (2 / Math.PI) * arcsin;
             arcsin = Math.asin(Math.sin(y * 0.21 - x * 0.08))
             const verticalFold = (2 / Math.PI) * arcsin; 
